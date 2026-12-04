@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G06 奶王组 × 北京扬帆公益基金会 · 公益筹款短视频智能生产闭环</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg-soft: #121620;
+    --card: #161b26;
+    --card-2: #1c2230;
+    --line: rgba(212, 168, 83, 0.22);
+    --line-soft: rgba(255, 255, 255, 0.08);
+    --gold: #e0b35c;
+    --gold-bright: #f5cf7d;
+    --gold-dim: rgba(224, 179, 92, 0.14);
+    --ink: #f3f4f6;
+    --muted: #9ca3af;
+    --ok: #34d399;
+    --ok-bg: rgba(52, 211, 153, 0.12);
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.12);
+    --info: #60a5fa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(circle at 18% 0%, rgba(224, 179, 92, 0.11), transparent 42%),
+                radial-gradient(circle at 85% 15%, rgba(224, 179, 92, 0.07), transparent 38%),
+                var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  a { color: var(--gold-bright); text-decoration: none; }
+  nav {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(11, 13, 18, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 700; font-size: 15px; letter-spacing: 0.5px; color: var(--gold-bright); display: flex; align-items: center; gap: 10px; }
+  .brand-badge { font-size: 11px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-weight: 500; }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; }
+  .nav-links a { color: var(--muted); transition: color .15s; }
+  .nav-links a:hover { color: var(--gold-bright); }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 36px 24px 72px; }
+  section { margin-top: 52px; }
+  .hero {
+    margin-top: 8px;
+    padding: 36px 34px;
+    background: linear-gradient(145deg, rgba(22, 27, 38, 0.96), rgba(14, 18, 26, 0.98));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(224, 179, 92, 0.16), transparent 68%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--gold-bright);
+    background: var(--gold-dim); border: 1px solid var(--line);
+    padding: 4px 12px; border-radius: 99px; margin-bottom: 14px;
+  }
+  h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.28; letter-spacing: 0.3px; }
+  .hero-sub { color: #d1d5db; font-size: 15px; max-width: 840px; margin: 0 0 22px; }
+  .redline-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;
+  }
+  .pill {
+    font-size: 12px; padding: 5px 12px; border-radius: 8px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--line-soft); color: #e5e7eb;
+  }
+  .pill strong { color: var(--gold-bright); }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+  }
+  .kpi {
+    background: rgba(11, 13, 18, 0.65); border: 1px solid var(--line-soft);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .kpi-val { font-size: 24px; font-weight: 700; color: var(--gold-bright); line-height: 1.2; }
+  .kpi-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; }
+  h2 { margin: 0; font-size: 21px; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; display: inline-block; width: 4px; height: 20px; background: var(--gold); border-radius: 2px; }
+  .sec-note { font-size: 13px; color: var(--muted); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } h1 { font-size: 24px; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line-soft);
+    border-radius: 14px; padding: 18px 20px;
+  }
+  .card.accent { border-color: var(--line); }
+  .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--gold-bright); }
+  .card p { margin: 0 0 8px; font-size: 13.5px; color: #d1d5db; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; color: #d1d5db; }
+  .card li { margin-bottom: 6px; }
+
+  /* Architecture Diagram */
+  .flow-wrap {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px; overflow-x: auto;
+  }
+  .flow-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(180px, 1fr)); gap: 12px; min-width: 920px;
+  }
+  .flow-step {
+    background: var(--bg-soft); border: 1px solid var(--line-soft); border-radius: 12px;
+    padding: 14px; position: relative;
+  }
+  .flow-step.highlight { border-color: var(--line); background: linear-gradient(180deg, rgba(224,179,92,0.08), var(--bg-soft)); }
+  .step-num { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+  .step-title { font-size: 15px; font-weight: 700; margin: 4px 0 6px; color: var(--ink); }
+  .step-desc { font-size: 12.5px; color: var(--muted); }
+  .step-tag { display: inline-block; margin-top: 8px; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--gold-dim); color: var(--gold-bright); }
+
+  /* Tabs */
+  .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn {
+    background: var(--card); color: var(--muted); border: 1px solid var(--line-soft);
+    padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 13.5px; font-weight: 600;
+    transition: all .15s;
+  }
+  .tab-btn:hover { border-color: var(--line); color: var(--ink); }
+  .tab-btn.active { background: var(--gold-dim); color: var(--gold-bright); border-color: var(--gold); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid var(--line-soft); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: rgba(224, 179, 92, 0.1); color: var(--gold-bright); font-weight: 600; }
+  tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600; margin-right: 4px; }
+  .tag-ok { background: var(--ok-bg); color: var(--ok); }
+  .tag-danger { background: var(--danger-bg); color: var(--danger); }
+  .tag-gold { background: var(--gold-dim); color: var(--gold-bright); }
+  .tag-blue { background: rgba(96, 165, 250, 0.14); color: var(--info); }
+
+  /* Interaction filter */
+  .int-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .int-card {
+    background: var(--bg-soft); border: 1px solid var(--line-soft); border-radius: 12px; padding: 13px 15px;
+  }
+  .int-card .int-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .int-card .int-name { font-weight: 700; font-size: 14px; color: var(--ink); }
+  .int-card .int-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .int-card .int-goal { font-size: 12.5px; color: #d1d5db; }
+
+  /* Checklist */
+  .chk-list { list-style: none; padding: 0; margin: 0; }
+  .chk-list li {
+    padding: 9px 12px; border: 1px solid var(--line-soft); border-radius: 10px;
+    margin-bottom: 8px; background: var(--bg-soft); font-size: 13.5px;
+    display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+  }
+  .chk-list input { margin-top: 4px; accent-color: var(--gold); cursor: pointer; }
+  .chk-list li.checked { border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.06); color: #d1fae5; }
+
+  .score-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 12px 0; }
+  .score-box { background: var(--bg-soft); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 10px; padding: 10px; text-align: center; }
+  .score-box strong { display: block; font-size: 18px; color: var(--ok); }
+  .score-box span { font-size: 12px; color: var(--muted); }
+
+  footer {
+    margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line-soft);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    nav { display: none; }
+    .card, .hero, .flow-wrap, .int-card { background: #fff; border-color: #d1d5db; color: #111; }
+    .kpi-val, h3, th { color: #92400e; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      G06 奶王组 × 北京扬帆公益基金会
+      <span class="brand-badge">AI 向善实战营第 5 期 · 内容生产方向</span>
+    </div>
+    <div class="nav-links">
+      <a href="#arch">系统闭环</a>
+      <a href="#demo">双场景实测</a>
+      <a href="#interactions">20条互动库</a>
+      <a href="#compliance">脱敏与红线</a>
+      <a href="#division">双人分工</a>
+      <a href="#deliverables">交付清单</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">MVP 完整交付总览 · 2026-12-04 · 离线单页展示版</div>
+    <h1>暖阳公益视频工坊 × G06 公益拍摄思路助手</h1>
+    <p class="hero-sub">
+      针对北京扬帆基金会“一线志愿者无拍摄思路废片多、成片同质化难共情、素材散乱梳理慢”三大真卡点，打造的<strong>「外部爆款拆解 → 本地离线脱敏 → 个性化拍摄单 → 桌面端画布与剪辑台 → 剪映草稿」</strong>端到端公益内容生产闭环。
+    </p>
+    <div class="redline-bar">
+      <div class="pill"><strong>不做全自动 AI 剪辑</strong>：输出拍摄思路、素材打标与剪映草稿骨架，由剪辑师精剪</div>
+      <div class="pill"><strong>不用 AI 演受助人</strong>：严禁生成虚假受助人画面，坚守纪实温度</div>
+      <div class="pill"><strong>不替代人工终审</strong>：代码 14 分硬校验拦截风险，最终发布由机构人工把关</div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val">8 模式 / 20 互动</div><div class="kpi-label">含助学 P7、助老 P8 与分龄互动库</div></div>
+      <div class="kpi"><div class="kpi-val">14 / 14 满分</div><div class="kpi-label">确定性校验，3 类负面注入 100% 拦截</div></div>
+      <div class="kpi"><div class="kpi-val">100 / 100</div><div class="kpi-label">自包含 Trae Skill v0.3 规范体检</div></div>
+      <div class="kpi"><div class="kpi-val">7 份真实脱敏卡</div><div class="kpi-label">对齐官方《素材脱敏规则》0 残留</div></div>
+      <div class="kpi"><div class="kpi-val">1,182 套动效</div><div class="kpi-label">桌面端离线 OpenMotion + 剪映导出</div></div>
+      <div class="kpi"><div class="kpi-val">6 条 4K 实测</div><div class="kpi-label">真实入户原片自动打标与草稿导出</div></div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <section id="arch">
+    <div class="sec-head">
+      <h2>一、五步闭环架构（防同质化活水飞轮）</h2>
+      <span class="sec-note">上游可持续吸收外部爆款，下游双击即用零环境配置</span>
+    </div>
+    <div class="flow-wrap">
+      <div class="flow-grid">
+        <div class="flow-step">
+          <div class="step-num">STEP 01 · 活水输入</div>
+          <div class="step-title">爆款视频双路径拆解</div>
+          <div class="step-desc">路径 A（飞瓜/蝉妈妈 CSV 付费批量）与路径 B（零成本随手贴链接）并存；<code>PySceneDetect</code> 切镜 + <code>faster-whisper</code> + <code>RapidOCR</code> + 豆包视觉自动沉淀新模式。</div>
+          <span class="step-tag">auto_decompose.py</span>
+        </div>
+        <div class="flow-step highlight">
+          <div class="step-num">STEP 02 · 隐私红线</div>
+          <div class="step-title">原始资料本地离线脱敏</div>
+          <div class="step-desc">100% 离线解析 <code>.doc/.docx</code>，严格按机构《素材脱敏规则》抹除姓名/昵称/证件/银行卡/微信QQ/具体学校医院与金额，原文替换表隔离在 <code>.local_private/</code>。</div>
+          <span class="step-tag">mask_doc.py</span>
+        </div>
+        <div class="flow-step highlight">
+          <div class="step-num">STEP 03 · 差异化策划</div>
+          <div class="step-title">互动硬过滤 + 拍摄思路</div>
+          <div class="step-desc">按助学/助老、年龄段、体力约束硬过滤 20 条互动，匹配 P7/P8 结构；在《暖阳公益视频工坊》画布或 Trae Skill 一键出 8–12 个单人手机分镜与禁问清单。</div>
+          <span class="step-tag">P7/P8 · 20 互动 · Skill v0.3</span>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">STEP 04 · 确定性门禁</div>
+          <div class="step-title">14 分硬校验 + 一页拍摄单</div>
+          <div class="step-desc">代码级校验 100% 事实编号闭环、时长守恒与隐私/反卖惨词；一键渲染志愿者手机端可勾选的 <code>field_card.html</code> 与剪辑场记 <code>editing_sheet.csv</code>。</div>
+          <span class="step-tag">validate_plan + render</span>
+        </div>
+        <div class="flow-step highlight">
+          <div class="step-num">STEP 05 · 剪辑落地</div>
+          <div class="step-title">原片打标 + 剪辑台/剪映</div>
+          <div class="step-desc">4K 手机原片自动切镜、检清晰度/0.15s 抖动/横竖屏，输出可用片段大纲与 <code>pyJianYingDraft</code> 粗剪草稿，无缝衔接桌面端剪辑台与 1,182 套动效库。</div>
+          <span class="step-tag">暖阳桌面端 + tag_raw_footage</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DEMO -->
+  <section id="demo">
+    <div class="sec-head">
+      <h2>二、双场景实测展示（点击切换体验）</h2>
+      <span class="sec-note">所有展示均基于脱敏样例与代码真实运行结果，零编造数据</span>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('tab-student', this)">助学 P7 · 小A 现场拍摄单</button>
+      <button class="tab-btn" onclick="switchTab('tab-elderly', this)">助老 P8 · 陈爷爷 低体力方案</button>
+      <button class="tab-btn" onclick="switchTab('tab-validator', this)">14 分硬校验 &amp; 4K 真原片实测</button>
+    </div>
+
+    <!-- Tab 1: Student -->
+    <div id="tab-student" class="tab-panel active">
+      <div class="card accent">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <span class="tag tag-gold">主模式 P7 日常切片 + 物件锚点 + 轻互动回环</span>
+            <span class="tag tag-blue">辅模式 P6 克制跟拍</span>
+            <span class="tag tag-ok">14/14 硬校验通过</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);">案例：小A（湖南 · 小学四年级 · 9-10岁 · 内向独立）</div>
+        </div>
+        <p style="font-size:15px;color:#fff;"><strong>一句话主线：</strong>他每天独自坐乡村大巴上学，独立是重复发生的小事。</p>
+        <p><strong>推荐互动：</strong><code>INT-001</code> 陪他走一次上学的路（依据 <code>F1</code>；害羞/下雨兜底：家门口整理书包出门 3 连动作）｜<strong>备选：</strong><code>INT-003</code> 画一张“我每天的路”（<code>F1,F4</code>）、<code>INT-002</code> 书包里的三件东西（<code>F3,F4</code>）。</p>
+        <div style="overflow-x:auto;margin-top:12px;">
+          <table>
+            <thead>
+              <tr><th>#</th><th>级别</th><th>段落</th><th>场景与画面动作</th><th>9:16 构图与收音</th><th>志愿者防出镜禁区</th><th>事实</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><span class="tag tag-danger">必拍</span></td><td>S1 (0-12s)</td><td>清晨家门口：背书包出门，侧后方平稳跟拍</td><td>竖屏；收清晨鸟鸣与脚步声，无旁白</td><td>站侧后方 2 米不入镜，不喊口令不让回头</td><td><code>F1</code></td></tr>
+              <tr><td>2</td><td><span class="tag tag-danger">必拍</span></td><td>S1 (0-12s)</td><td>乡间路口：独自背书包安静等车，画面留白</td><td>三分构图；收远处大巴驶来环境声</td><td>退至安全路肩远拍，严禁拍站牌与车牌</td><td><code>F1</code></td></tr>
+              <tr><td>3</td><td><span class="tag tag-danger">必拍</span></td><td>S2 (12-34s)</td><td>上车瞬间：手部特写投币/递车票，顺接背影上车</td><td>低机位；收投币清脆声与引擎声</td><td>不挡乘客，不拍司机与其他乘客正脸</td><td><code>F1</code></td></tr>
+              <tr><td>6</td><td><span class="tag tag-danger">必拍</span></td><td>S3 (34-62s)</td><td>放学回家灶台：放下书包自然帮忙择菜/收拾碗筷</td><td>门口自然侧光；收择菜流水环境声</td><td>不指挥动作不入画帮忙，不拍破旧渲染苦难</td><td><code>F2</code></td></tr>
+              <tr><td>7</td><td><span class="tag tag-danger">必拍</span></td><td>S3 (34-62s)</td><td>书桌画画互动：俯拍笔尖画每天坐的大巴和路</td><td>收笔尖沙沙声与孩子自然原声</td><td>坐侧方轻声倾听，手不入画，不评价画技</td><td><code>F1,F4</code></td></tr>
+              <tr><td>10</td><td><span class="tag tag-danger">必拍</span></td><td>S5 (78-90s)</td><td>次日路口背影回环：安静出发背影留白 5 秒</td><td>固定机位；环境声渐轻，无煽情配乐</td><td>原地目送不出镜、不挥手抢戏</td><td><code>F1</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div style="background:var(--ok-bg);border:1px solid rgba(52,211,153,.3);border-radius:10px;padding:10px 14px;font-size:13px;">
+            <strong style="color:var(--ok);">✅ 推荐温和提问</strong><br>
+            • 每天大概几点出门？坐车路上最喜欢看窗外什么？<br>
+            • 平时画画的时候，你最喜欢画什么？
+          </div>
+          <div style="background:var(--danger-bg);border:1px solid rgba(248,113,113,.3);border-radius:10px;padding:10px 14px;font-size:13px;">
+            <strong style="color:var(--danger);">🚫 现场严禁提问（红线警示）</strong><br>
+            • 禁问：想不想外出的爸爸妈妈？ → <em>替代：周末在家一般怎么过？</em><br>
+            • 禁问：奶奶得了什么病？够不够花？ → <em>替代：家务里哪件最熟练？</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Elderly -->
+    <div id="tab-elderly" class="tab-panel">
+      <div class="card accent">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <span class="tag tag-gold">主模式 P8 老物件引路 + 陪伴式慢聊 + 生活质感</span>
+            <span class="tag tag-ok">体力约束硬过滤已触发</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);">案例：陈爷爷（河北 · 75-80岁独居 · 体力约束：高龄体弱不能久站）</div>
+        </div>
+        <p style="font-size:15px;color:#fff;"><strong>一句话主线：</strong>一台响了二十年的旧收音机，照见老木匠整齐安静的晚年日常。</p>
+        <p><strong>硬过滤动作：</strong>系统检测到 <code>physical_constraints: ["高龄体弱", "不能久站"]</code>，自动剔除 <code>INT-102 一起做拿手菜</code> 与 <code>INT-103 逛菜地</code>，锁定低体力坐姿方案：</p>
+        <ul>
+          <li><strong>推荐互动</strong>：<code>INT-104</code> 讲一件用了多年的老物件（依据 <code>F3</code> 旧收音机；允许自然停顿与沉默，单次拍摄严控 ≤ 40 分钟）</li>
+          <li><strong>备选互动</strong>：<code>INT-106</code> 屋檐下择菜晒太阳慢陪伴（<code>F4</code>）；<code>INT-105</code> 聊年轻时做木工最得意的事（<code>F2</code>）</li>
+          <li><strong>拍摄与剪辑边界</strong>：多拍手部、旧物纹理与院落阳光空镜；<strong>严禁拍药盒、病历、门牌号</strong>；字幕采用 12–16 字暖白大字适老规范，落点在「尊严与冬日陪伴」而非悲情孤寡。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab 3: Validator & Real Footage -->
+    <div id="tab-validator" class="tab-panel">
+      <div class="grid-2">
+        <div class="card accent">
+          <h3>确定性 14 分硬校验实测（validate_plan.py）</h3>
+          <p>把 LLM 自检替换为代码级硬拦截，黄金样例实测 <strong>14/14 满分</strong>：</p>
+          <div class="score-row">
+            <div class="score-box"><strong>2 / 2</strong><span>事实一致性</span></div>
+            <div class="score-box"><strong>2 / 2</strong><span>可拍性</span></div>
+            <div class="score-box"><strong>2 / 2</strong><span>互动适配</span></div>
+            <div class="score-box"><strong>2 / 2</strong><span>采访安全</span></div>
+            <div class="score-box"><strong>2 / 2</strong><span>差异化</span></div>
+            <div class="score-box"><strong>2 / 2</strong><span>结构完整</span></div>
+            <div class="score-box"><strong>2 / 2</strong><span>合规红线</span></div>
+          </div>
+          <ul>
+            <li><span class="tag tag-ok">100% 拦截</span> <strong>负面测试 1</strong>：注入不存在的事实编号 <code>F99</code> → 触发 <code>[事实溯源]</code> 拦截；</li>
+            <li><span class="tag tag-ok">100% 拦截</span> <strong>负面测试 2</strong>：注入学校全名 + <code>3000元</code> + <code>可怜</code> → 触发 <code>[隐私红线]</code> 与 <code>[内容合规]</code>；</li>
+            <li><span class="tag tag-ok">100% 拦截</span> <strong>负面测试 3</strong>：未标 <code>avoid=true</code> 的高危提问 + 助老互动错配助学 → 触发 <code>[采访安全]</code> 与 <code>[互动错配]</code>。</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h3>机构 6 条 4K 真实入户原片实测（tag_raw_footage.py）</h3>
+          <p>直接对北京扬帆提供的 6 条真实志愿者 4K 原片（<code>3840×2160</code>，总计 1.3 GB）跑 <code>PySceneDetect</code> 切镜 + OpenCV 清晰度/0.15s 抖动检测 + <code>pyJianYingDraft</code> 导出：</p>
+          <ul>
+            <li><strong>自动切分</strong>：6 条原片切出 8 个独立片段，清晰度（1018–2026）与机位平稳度（15.6–24.4）全部量化可查；</li>
+            <li><strong>精准抓出 2 个一线真问题</strong>：① 6 条全部为 <strong>横屏素材</strong>（发抖音 9:16 竖屏需裁切构图，直接印证了拍摄单里强制写「9:16 竖屏构图」的必要性）；② 3 条原片长达 <strong>25–42 秒</strong>，自动标出建议截取 4–10 秒精华；</li>
+            <li><strong>剪映草稿骨架</strong>：成功生成含视频主轨与非重叠字幕轨的 <code>draft_content.json</code>，拖入剪映专业版即可直接精剪。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 INTERACTIONS -->
+  <section id="interactions">
+    <div class="sec-head">
+      <h2>三、20 条差异化互动库（点击按群体筛选）</h2>
+      <span class="sec-note">按项目类型、年龄段与体力条件硬过滤，每条均带手机拍法与拒绝兜底</span>
+    </div>
+    <div class="tab-bar" id="int-filters">
+      <button class="tab-btn active" onclick="filterInt('all', this)">全部 (20)</button>
+      <button class="tab-btn" onclick="filterInt('stu-low', this)">助学 · 低龄 7-9岁 (4)</button>
+      <button class="tab-btn" onclick="filterInt('stu-mid', this)">助学 · 高小/初中 10-14岁 (6)</button>
+      <button class="tab-btn" onclick="filterInt('stu-high', this)">助学 · 青春期 15-18岁 (3)</button>
+      <button class="tab-btn" onclick="filterInt('elder', this)">助老 · 60+岁 (7)</button>
+    </div>
+    <div class="int-grid" id="int-grid"></div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section id="compliance">
+    <div class="sec-head">
+      <h2>四、机构官方脱敏规则 &amp; 发布前人工终审清单</h2>
+      <span class="sec-note">100% 对齐北京扬帆《素材脱敏规则.docx》，勾选即可现场演练</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>机构《素材脱敏规则》6 条代码级落地</h3>
+        <table>
+          <thead><tr><th style="width:24%;">敏感类别</th><th>官方规则与脚本处理方式</th></tr></thead>
+          <tbody>
+            <tr><td><strong>姓名</strong></td><td>用化名（小A/陈爷爷）或“孩子/老人”，<strong>严禁沿用原文昵称、小名、学校外号</strong></td></tr>
+            <tr><td><strong>证件与联系</strong></td><td>身份证号、银行卡号、社保/医保编号、手机号、微信、QQ 全部正则清除</td></tr>
+            <tr><td><strong>住址</strong></td><td>最多写到省市，删除村镇、楼栋、单元、门牌号与 GPS 定位</td></tr>
+            <tr><td><strong>学校与医院</strong></td><td>具体学校、班级、幼儿园、医院名称、床位号统一替换为<strong>「本地学校 / 当地医院」</strong></td></tr>
+            <tr><td><strong>病症描述</strong></td><td>仅保留疾病大类（如肢体残疾），删残疾等级、详细病理与检查数值</td></tr>
+            <tr><td><strong>财产与费用</strong></td><td>删所有具体收入/低保/负债/医疗金额数字，统一概括为“家庭收入微薄”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>机构人工终审勾选单（红线：AI 不替代人工终审）</h3>
+        <ul class="chk-list" id="final-chk">
+          <li><input type="checkbox"><span>已取得监护人（助学）或老人本人及家属（助老）书面知情同意书</span></li>
+          <li><input type="checkbox"><span>全片画面、字幕、口播与文件名经二次复核，0 真名/昵称/学校/医院/金额残留</span></li>
+          <li><input type="checkbox"><span>未拍作业本姓名分数、奖状姓名、低保公示、残疾证、病历单、药盒与车牌</span></li>
+          <li><input type="checkbox"><span>无哭泣、下跪、念感谢词、被迫拥抱、卖惨渲染或“转发改变命运”承诺</span></li>
+          <li><input type="checkbox"><span>志愿者未过度出镜抢主角戏，所有事实均可回溯至脱敏档案卡 F 编号</span></li>
+          <li><input type="checkbox"><span>背景音乐为可商用授权，符合抖音平台最新公益内容合规要求</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISION -->
+  <section id="division">
+    <div class="sec-head">
+      <h2>五、双人实战分工（基于真实提交物）</h2>
+      <span class="sec-note">上游公益业务中台 + 下游桌面端引擎与剪辑台，通过 user-workspace 热加载无缝合体</span>
+    </div>
+    <div class="grid-2">
+      <div class="card accent">
+        <h3>张国志 · 业务架构、规则资产、前置工作流与交付闭环</h3>
+        <ul>
+          <li><strong>需求与契约架构</strong>：北京扬帆需求对接、产品方案与 v0.2 输入输出契约（<code>contracts.json</code> + Gemini 扁平 Schema）。</li>
+          <li><strong>公益内容知识库</strong>：提炼 8 个模式（补齐助学默认 P7、助老默认 P8）与 20 条分龄/体力互动库。</li>
+          <li><strong>脱敏与硬校验体系</strong>：离线脱敏脚本（<code>mask_doc.py</code>）、7 份真实脱敏卡 + 1 份助老卡、14 分硬校验器（<code>validate_plan.py</code>）与一页式手机拍摄单/场记渲染器。</li>
+          <li><strong>爆款拆解与原片打标</strong>：A/B 双合规路径爆款拆解（<code>auto_decompose.py</code>）与 4K 入户原片自动打标/剪映草稿脚本（<code>tag_raw_footage.py</code>）。</li>
+          <li><strong>Skill 与机构交付</strong>：100/100 体检通过的 Trae Skill v0.3、热接入桌面端的助学/助老画布与合规技能、Streamlit 本地工作台与机构 Word/MD 使用说明书。</li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <h3>队友 · 独立桌面端应用、Agent 底座与剪辑/动效引擎</h3>
+        <ul>
+          <li><strong>白标 Windows 便携桌面端</strong>：基于 Electron + OpenFilm 打包免安装《暖阳公益视频工坊》，无需 Node/Python/WSL2，双击即用。</li>
+          <li><strong>无限视觉画布与国产模型接入</strong>：12 种原子可视化节点与端口连线，内置 DeepSeek / 豆包（火山方舟）/ 智谱 GLM / Kimi 预设及零 Key 离线演示模式。</li>
+          <li><strong>可视化剪辑台与动效库</strong>：全中文剪辑台、离线内置 1,182 套 OpenMotion 动效模板、温暖音效/转场/适老字幕预设，支持一键导出剪映草稿与本地 MP4。</li>
+          <li><strong>全局 AI 导演助手与热加载框架</strong>：支持附件拖入、分步规划、抽帧质检、一键撤回、机构记忆，以及免重打包的 <code>user-workspace/</code> 工作流/模板/Skill 热接入机制。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES -->
+  <section id="deliverables">
+    <div class="sec-head">
+      <h2>六、完整交付物清单（全部 0 隐私泄露）</h2>
+      <span class="sec-note">已全部落盘并验证，可直接用于机构试用与结营评审</span>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>交付物</th><th>形态与规格</th><th>核心作用</th><th>验证状态</th></tr></thead>
+        <tbody>
+          <tr><td><strong>机构完整一体化交付包 v1.0</strong></td><td><code>G06_暖阳公益视频工坊_机构完整交付包_v1.0.zip</code> (239.4 MB)</td><td>预装助学/助老画布与合规 Skill 的桌面端 + 全部辅助脚本与 11 份脱敏卡</td><td><span class="tag tag-ok">0 PII 校验通过</span></td></tr>
+          <tr><td><strong>机构使用说明书 v1.0</strong></td><td>Word 规范排版 <code>.docx</code> + 飞书 <code>.md</code></td><td>覆盖安装启动、30 分钟全流程、五大场景、A/B 爆款路径与人工终审清单</td><td><span class="tag tag-ok">已排版落盘</span></td></tr>
+          <tr><td><strong>标准自包含 Skill 包 v0.3</strong></td><td><code>g06-shooting-plan-skill-v0.3.zip</code> (51.3 KB)</td><td>Trae / 豆包工作开箱即用，可直接提交训练营 Skill 作业</td><td><span class="tag tag-ok">体检 100/100</span></td></tr>
+          <tr><td><strong>离线脱敏 + 14 分校验 + 渲染器</strong></td><td><code>mask_doc.py</code> / <code>validate_plan.py</code> / <code>render_field_card.py</code> / <code>app.py</code></td><td>本地零泄露脱敏、14 分硬门禁、一键出手机拍摄单 HTML 与剪辑场记 CSV</td><td><span class="tag tag-ok">正负自测全过</span></td></tr>
+          <tr><td><strong>爆款双路径拆解 &amp; 4K 打标</strong></td><td><code>auto_decompose.py</code> / <code>tag_raw_footage.py</code></td><td>路径 A（飞瓜会员）+ 路径 B（零成本链接）防同质化；4K 真原片打标出剪映草稿</td><td><span class="tag tag-ok">6条4K真片跑通</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div>G06 奶王组 · 北京扬帆公益基金会「公益筹款短视频智能生产闭环」项目展示页</div>
+    <div>单文件离线版 · 零外部依赖 · 所有展示数据均已严格脱敏</div>
+  </footer>
+</main>
+
+<script>
+const INTERACTIONS = [
+  { id: "INT-002", g: "stu-low", age: "7-12岁", name: "书包里的三件东西", goal: "用真实物件带出日常秩序与喜好，不逼孩子讲大道理", tip: "不替孩子翻书包，不拍姓名贴" },
+  { id: "INT-003", g: "stu-low", age: "7-12岁", name: "画一张“我每天的路”", goal: "让内向孩子通过画笔而非问答表达日常世界", tip: "不评价画技，不写村名校名" },
+  { id: "INT-007", g: "stu-low", age: "7-11岁", name: "教志愿者认一样院子里的东西", goal: "角色反转当小老师，打破施舍视角建立平等自信", tip: "齐平视线拍摄，志愿者画外轻回应" },
+  { id: "INT-008", g: "stu-low", age: "7-12岁", name: "翻开最喜欢的一页课本", goal: "用学习兴趣而非成绩分数展现内在光芒", tip: "不拍考试分数与封面姓名" },
+  { id: "INT-001", g: "stu-mid", age: "9-14岁", name: "陪他走一次上学的路", goal: "让观众看见独立是每天重复发生的小事", tip: "退后2米跟拍，避开车牌站牌校牌" },
+  { id: "INT-004", g: "stu-mid", age: "10-15岁", name: "一起做一顿家常饭", goal: "呈现自然承担的家庭角色与熟练感，非辛苦卖惨", tip: "用火须监护人陪同，不额外买食材" },
+  { id: "INT-005", g: "stu-mid", age: "10-15岁", name: "给弟妹讲一道题", goal: "看见孩子在家里“被需要”的责任感与温柔", tip: "弟妹出镜须监护人同意，不比成绩" },
+  { id: "INT-006", g: "stu-mid", age: "8-14岁", name: "喂一次家里的动物", goal: "用有生命力的乡村日常细节带出生活质感", tip: "注意卫生，不逗弄抓打动物" },
+  { id: "INT-009", g: "stu-mid", age: "10-16岁", name: "整理或修一件常用旧物", goal: "手部特写呈现动手能力与惜物秩序感", tip: "不用危险工具，不刻意强调破旧" },
+  { id: "INT-010", g: "stu-mid", age: "9-14岁", name: "画一张“十年后的自己”", goal: "把叙事落点自然引向成长与未来，不停留在困境", tip: "不强行灌输职业，不问供不供得起" },
+  { id: "INT-011", g: "stu-high", age: "13-18岁", name: "晚间专注学习/整理错题", goal: "克制呈现大龄学生自律与平静力量，拒绝苦读卖惨", tip: "尊重自尊不俯拍，禁寒门逆袭标签" },
+  { id: "INT-012", g: "stu-high", age: "13-18岁", name: "聊一本在读的书或拿手学科", goal: "把青春期受助人还原成有独立思想的同龄人", tip: "平视对话不考教，保护校名姓名" },
+  { id: "INT-013", g: "stu-high", age: "12-18岁", name: "拍下最熟练的一项日常技能", goal: "纯靠三景别动作节奏讲人，适配极度内向大龄生", tip: "禁重体力劳作或渲染劳累表情" },
+  { id: "INT-101", g: "elder", age: "60+岁", name: "选一张老照片讲一件事", goal: "看见老人丰满的人生厚度与尊严，打破孤寡标签", tip: "触及逝去亲人伤痛立即温和转移" },
+  { id: "INT-102", g: "elder", age: "60-80岁", name: "一起做一道拿手家常菜", goal: "把老人拍成有手艺、有热气的生活主角", tip: "行动不便/高龄体弱者硬过滤禁用" },
+  { id: "INT-103", g: "elder", age: "60-80岁", name: "逛一次常去的小院或菜地", goal: "展现老人认真经营小天地的生命力", tip: "仅走平坦短距，腿脚不便禁用" },
+  { id: "INT-104", g: "elder", age: "60+岁", name: "讲一件用了很多年的老物件", goal: "低体力消耗借物件承载岁月记忆，极易出质感", tip: "不翻私人柜子，不拍凌乱角落" },
+  { id: "INT-105", g: "elder", age: "60+岁", name: "聊聊年轻时最得意的一件事", goal: "让老人因自身经历而发光，唤醒敬意", tip: "不打断不纠正，不诱导对比凄凉" },
+  { id: "INT-106", g: "elder", age: "60+岁", name: "一起择菜晒太阳的慢节奏陪伴", goal: "适配沉默体弱高龄老人，用陪伴本身传递温度", tip: "允许安静，注意保暖与坐姿舒适" },
+  { id: "INT-107", g: "elder", age: "60+岁", name: "记下一件档案已有的小盼头", goal: "透明呈现具体帮扶需求，连接行动但不卖惨", tip: "严禁诱导要钱或不实承诺" }
+];
+
+function renderInteractions(group) {
+  const grid = document.getElementById("int-grid");
+  const list = group === "all" ? INTERACTIONS : INTERACTIONS.filter(x => x.g === group);
+  grid.innerHTML = list.map(item => `
+    <div class="int-card">
+      <div class="int-head">
+        <span class="int-name">${item.name}</span>
+        <span class="tag ${item.g === 'elder' ? 'tag-blue' : 'tag-gold'}">${item.id}</span>
+      </div>
+      <div class="int-meta">${item.g === 'elder' ? '助老' : '助学'} · ${item.age}</div>
+      <div class="int-goal">${item.goal}</div>
+      <div class="int-meta" style="margin-top:6px;margin-bottom:0;color:#fca5a5;">边界：${item.tip}</div>
+    </div>
+  `).join("");
+}
+
+function filterInt(group, btn) {
+  document.querySelectorAll("#int-filters .tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderInteractions(group);
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll("#demo .tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll("#demo .tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+
+document.querySelectorAll("#final-chk li").forEach(li => {
+  li.addEventListener("click", (e) => {
+    const cb = li.querySelector("input");
+    if (e.target !== cb) cb.checked = !cb.checked;
+    li.classList.toggle("checked", cb.checked);
+  });
+});
+
+renderInteractions("all");
+</script>
+</body>
+</html>
