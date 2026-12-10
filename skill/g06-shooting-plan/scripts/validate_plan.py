@@ -19,9 +19,30 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_CONTRACTS = ROOT / "contracts.json"
-DEFAULT_PATTERNS = ROOT / "pattern_library_v0.2.json"
-DEFAULT_INTERACTIONS = ROOT / "interaction_library_v1.json"
+
+
+def _resolve_path(*candidates: Path) -> Path:
+    for p in candidates:
+        if p.exists():
+            return p
+    return candidates[0]
+
+
+DEFAULT_CONTRACTS = _resolve_path(
+    ROOT / "contracts.json",
+    ROOT.parent / "02_契约与知识库" / "contracts.json",
+    ROOT.parent / "references" / "contracts.json",
+)
+DEFAULT_PATTERNS = _resolve_path(
+    ROOT / "pattern_library_v0.2.json",
+    ROOT.parent / "02_契约与知识库" / "pattern_library_v0.2.json",
+    ROOT.parent / "references" / "pattern_library_v0.2.json",
+)
+DEFAULT_INTERACTIONS = _resolve_path(
+    ROOT / "interaction_library_v1.json",
+    ROOT.parent / "02_契约与知识库" / "interaction_library_v1.json",
+    ROOT.parent / "references" / "interaction_library_v1.json",
+)
 
 PII_PATTERNS = [
     ("手机号", re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")),
@@ -317,8 +338,13 @@ def run_self_test() -> int:
     contracts = load_json(DEFAULT_CONTRACTS)
     patterns = load_json(DEFAULT_PATTERNS)
     interactions = load_json(DEFAULT_INTERACTIONS)
-    case_a = load_json(ROOT / "fixtures" / "case_A.json")
-    plan_a = load_json(ROOT / "fixtures" / "plan_A.gold.json")
+    fixtures_dir = _resolve_path(
+        ROOT / "fixtures",
+        ROOT.parent / "05_零隐私测试卡与成品样例",
+        ROOT.parent / "fixtures",
+    )
+    case_a = load_json(fixtures_dir / "case_A.json")
+    plan_a = load_json(fixtures_dir / "plan_A.gold.json")
 
     res_ok = validate_plan(case_a, plan_a, contracts, patterns, interactions)
     assert res_ok["passed"], f"黄金样例应当通过，实际报错：{res_ok['errors']}"

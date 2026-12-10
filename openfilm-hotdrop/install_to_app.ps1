@@ -11,6 +11,18 @@ param(
 
 $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$AssetBase = $ScriptDir
+if (-not (Test-Path (Join-Path $AssetBase "skills"))) {
+  $NestedBase = Join-Path $ScriptDir "openfilm_hotdrop"
+  if (Test-Path (Join-Path $NestedBase "skills")) {
+    $AssetBase = $NestedBase
+  } else {
+    $SkillRefBase = Join-Path (Split-Path -Parent $ScriptDir) "references\openfilm_hotdrop"
+    if (Test-Path (Join-Path $SkillRefBase "skills")) {
+      $AssetBase = $SkillRefBase
+    }
+  }
+}
 $UserWs = Join-Path $AppDir "user-workspace"
 $SkillsDst = Join-Path $UserWs "skills"
 $WfDst = Join-Path $UserWs "workflows"
@@ -22,18 +34,18 @@ if (-not (Test-Path $UserWs)) {
 
 New-Item -ItemType Directory -Force -Path $SkillsDst, $WfDst, $BinDst | Out-Null
 
-Copy-Item -Path (Join-Path $ScriptDir "skills\*.md") -Destination $SkillsDst -Force
-Copy-Item -Path (Join-Path $ScriptDir "workflows\*.json") -Destination $WfDst -Force
+Copy-Item -Path (Join-Path $AssetBase "skills\*.md") -Destination $SkillsDst -Force
+Copy-Item -Path (Join-Path $AssetBase "workflows\*.json") -Destination $WfDst -Force
 Write-Host "[OK] 已热装入 Skill 与助学/助老画布工作流到 $UserWs" -ForegroundColor Green
 
 $SeedSkillsDst = Join-Path $AppDir "resources\workspace\skills"
 $SeedWfDst = Join-Path $AppDir "resources\workspace\workflows"
 if (Test-Path $SeedSkillsDst) {
-  Copy-Item -Path (Join-Path $ScriptDir "skills\*.md") -Destination $SeedSkillsDst -Force
+  Copy-Item -Path (Join-Path $AssetBase "skills\*.md") -Destination $SeedSkillsDst -Force
   Write-Host "[OK] 已同步写入种子目录 $SeedSkillsDst" -ForegroundColor Green
 }
 if (Test-Path $SeedWfDst) {
-  Copy-Item -Path (Join-Path $ScriptDir "workflows\*.json") -Destination $SeedWfDst -Force
+  Copy-Item -Path (Join-Path $AssetBase "workflows\*.json") -Destination $SeedWfDst -Force
   Write-Host "[OK] 已同步写入种子目录 $SeedWfDst" -ForegroundColor Green
 }
 

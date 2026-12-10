@@ -29,12 +29,42 @@ from mask_doc import build_draft_case_card, mask_text, read_document  # noqa: E4
 from render_field_card import render_all, render_html, render_markdown  # noqa: E402
 from validate_plan import validate_plan  # noqa: E402
 
-CONTRACTS_PATH = ROOT / "contracts.json"
-GEMINI_SCHEMA_PATH = ROOT / "shooting_plan.gemini_schema.json"
-PATTERNS_PATH = ROOT / "pattern_library_v0.2.json"
-INTERACTIONS_PATH = ROOT / "interaction_library_v1.json"
-PROMPT_PATH = ROOT / "prompts" / "generate_shooting_plan.md"
-FIXTURES_DIR = ROOT / "fixtures"
+def _resolve_path(*candidates: Path) -> Path:
+    """兼容原工作区与交付包分层目录，返回首个存在的路径。"""
+    for p in candidates:
+        if p.exists():
+            return p
+    return candidates[0]
+
+
+CONTRACTS_PATH = _resolve_path(
+    ROOT / "contracts.json",
+    ROOT.parent / "02_契约与知识库" / "contracts.json",
+    ROOT.parent / "references" / "contracts.json",
+)
+GEMINI_SCHEMA_PATH = _resolve_path(
+    ROOT / "shooting_plan.gemini_schema.json",
+    ROOT.parent / "02_契约与知识库" / "shooting_plan.gemini_schema.json",
+)
+PATTERNS_PATH = _resolve_path(
+    ROOT / "pattern_library_v0.2.json",
+    ROOT.parent / "02_契约与知识库" / "pattern_library_v0.2.json",
+    ROOT.parent / "references" / "pattern_library_v0.2.json",
+)
+INTERACTIONS_PATH = _resolve_path(
+    ROOT / "interaction_library_v1.json",
+    ROOT.parent / "02_契约与知识库" / "interaction_library_v1.json",
+    ROOT.parent / "references" / "interaction_library_v1.json",
+)
+PROMPT_PATH = _resolve_path(
+    ROOT / "prompts" / "generate_shooting_plan.md",
+    ROOT.parent / "02_契约与知识库" / "generate_shooting_plan.md",
+    ROOT.parent / "references" / "generate_shooting_plan.md",
+)
+FIXTURES_DIR = _resolve_path(
+    ROOT / "fixtures",
+    ROOT.parent / "05_零隐私测试卡与成品样例",
+)
 OUT_DIR = ROOT / "out"
 
 # 与 research/douyin-decompose/aggregate_patterns.py 的 DESIGN_TOKENS 保持一致（看板与工作台共用一套令牌）
@@ -174,11 +204,10 @@ def resolve_hotdrop_dir() -> Path | None:
     """兼容工作区与交付包，定位热加载脚本与 G06 工作流目录。"""
     candidates = [
         ROOT / "openfilm_hotdrop",
-        ROOT.parent / "03_脱敏校验与工作台",
         ROOT,
     ]
     for c in candidates:
-        if (c / "install_to_app.ps1").exists():
+        if (c / "install_to_app.ps1").exists() and ((c / "skills").is_dir() or (c / "openfilm_hotdrop" / "skills").is_dir()):
             return c
     return None
 
@@ -1046,7 +1075,7 @@ def main() -> None:
         st.divider()
         st.markdown("#### Trae / AgentSkills 规范体检 (`audit_skill.py`)")
         skill_dir_p = resolve_skill_dir()
-        audit_py = ROOT / "tools" / "audit_skill.py"
+        audit_py = _resolve_path(ROOT / "tools" / "audit_skill.py", ROOT / "audit_skill.py")
         if skill_dir_p and audit_py.exists():
             st.caption(f"当前 Skill 目录：`{skill_dir_p}`")
             if st.button("运行全功能 Skill 规范体检", key="btn_audit_skill"):
