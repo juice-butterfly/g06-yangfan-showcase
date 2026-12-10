@@ -1,0 +1,96 @@
+{
+  "video_id": "7711978680834130171",
+  "platform": "douyin",
+  "source_url": "https://www.douyin.com/video/7711978680834130171",
+  "author": "户外王子（刘旦旦1122宣传员）",
+  "title": "刘旦旦鹤哥助理贫困生！",
+  "duration_sec": 15.07,
+  "content_type": "网红主播助学切片",
+  "authenticity": "争议/反面警示",
+  "project_type": "助学",
+  "audience": "主播粉丝群体",
+  "hook_0_3s": "「我大哥来到了XX高中给贫困学生送助学金，非常大爱」——全片15秒聚焦随行宣传员口播赞美捐助人大哥与品牌，完全不见受助学生真实生活。",
+  "character_intro": "将施助者个人IP放在绝对C位，把受助学生作为背景板工具人。",
+  "interaction": "无平等双向互动，属于单向“送钱拍照+口头赞美”仪式。",
+  "shot_language": "15秒极短口播跟拍，镜头围绕捐助人展开，信息密度单薄（5段口播）。",
+  "interview_style": "强赞美宣传腔（“大爱”），极易触发公众反感与抖音低质营销限流。",
+  "pacing": "5 段对白 / 15 秒，平均 3.01 秒/段；OCR 2 帧字幕｜实测 PySceneDetect 共 7 镜，平均单镜 2.15s（最短 0.8s / 最长 5.3s）",
+  "emotional_arc": "直白夸赞 → 简单交付 → 再次赞美收尾（缺少受助人视角共情）。",
+  "ending": "继续口头致谢大哥大爱，15秒匆匆结束。",
+  "cta": "服务于主播个人人设宣传，对公益机构品牌有负面风险。",
+  "tags": [
+    "反面合规教材",
+    "禁志愿者抢戏",
+    "禁暴露校名",
+    "禁居高临下"
+  ],
+  "metrics": {
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "plays": null
+  },
+  "evidence": [
+    {
+      "start": 0.0,
+      "end": 5.08,
+      "text": "我大哥来到了西水十英同学高中"
+    },
+    {
+      "start": 5.08,
+      "end": 10.44,
+      "text": "给贫困孩子学生送助学金"
+    },
+    {
+      "start": 10.44,
+      "end": 12.48,
+      "text": "非常大碍的一个祖国"
+    },
+    {
+      "start": 12.48,
+      "end": 14.28,
+      "text": "还有贺哥也非常大碍"
+    },
+    {
+      "start": 14.28,
+      "end": 15.04,
+      "text": "感谢当代"
+    }
+  ],
+  "keyframes": [
+    "analysis/7711978680834130171/frames/f_001.jpg",
+    "analysis/7711978680834130171/frames/f_002.jpg",
+    "analysis/7711978680834130171/frames/f_003.jpg"
+  ],
+  "transcript_path": "analysis\\7711978680834130171\\transcript.json",
+  "confidence": 0.9,
+  "notes": "自动生成草稿。content_type、authenticity、project_type、视觉维度和 CTA 需人工复核；指标未抓取。 已补充关键帧 OCR 字幕。",
+  "ocr_text": "呼赤卫 0 中缄\n非常大的一 《 啊主播",
+  "ocr_hook": "呼赤卫 0 中缄",
+  "ocr_ending": "非常大的一 《 啊主播",
+  "ocr_frames": [
+    {
+      "frame": "f_002.jpg",
+      "text": "呼赤卫 0 中缄"
+    },
+    {
+      "frame": "f_003.jpg",
+      "text": "非常大的一 《 啊主播"
+    }
+  ],
+  "text_source": "asr+ocr",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "orientation": "竖屏 1080×1920",
+  "shot_count": 7,
+  "avg_shot_duration_sec": 2.15,
+  "min_shot_sec": 0.8,
+  "max_shot_sec": 5.3,
+  "g06_pattern_match": "⚠️ 反面警示（禁止模仿）",
+  "hook_type": "主播强吹捧开场（反例）",
+  "reusable_pattern_hint": "【反面教材对照】直观示范了为什么 G06 规定“志愿者/捐助人严禁抢主角戏”：全片夸施助者不尊重受助者，既违规又无筹款转化。",
+  "yangfan_adaptation": "❌ 绝对禁止照搬！仅用于机构内部培训志愿者与团队成员“什么叫喧宾夺主、什么是绝对不能犯的错误”。",
+  "compliance_warning": "🚫 连踩三条机构红线：① 直接报出并拍摄具体学校名称；② 使用“贫困生”标签与居高临下感恩吹捧；③ 志愿者/捐助人占据全片主角戏。",
+  "editing_takeaways": "提醒剪辑师：凡是收到志愿者拍回来的“对着镜头夸领导/夸机构大爱”片段，粗剪阶段必须直接删掉。"
+}

@@ -1,0 +1,178 @@
+{
+  "type": "object",
+  "description": "Gemini response_schema compatible flattened schema for G06 shooting_plan v0.2 (no $defs/$ref)",
+  "required": [
+    "case_id",
+    "project_type",
+    "version",
+    "one_line_story",
+    "audience",
+    "objective",
+    "selected_patterns",
+    "recommended_interaction",
+    "backup_interactions",
+    "shot_list",
+    "interview_questions",
+    "structure_90s",
+    "editing_handoff",
+    "compliance_notes",
+    "missing_info",
+    "quality_checks"
+  ],
+  "properties": {
+    "case_id": {"type": "string"},
+    "project_type": {"type": "string", "enum": ["助学", "助老"]},
+    "version": {"type": "string"},
+    "one_line_story": {"type": "string"},
+    "audience": {"type": "string"},
+    "objective": {"type": "string"},
+    "selected_patterns": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": {
+          "type": "object",
+          "required": ["pattern_id", "name", "why", "structure_used"],
+          "properties": {
+            "pattern_id": {"type": "string"},
+            "name": {"type": "string"},
+            "why": {"type": "string"},
+            "structure_used": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "supporting": {
+          "type": "object",
+          "required": ["pattern_id", "name", "why", "structure_used"],
+          "properties": {
+            "pattern_id": {"type": "string"},
+            "name": {"type": "string"},
+            "why": {"type": "string"},
+            "structure_used": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "recommended_interaction": {
+      "type": "object",
+      "required": ["interaction_id", "name", "why_this_case", "what_happens", "fallback_if_refused", "risk_notes", "fact_refs"],
+      "properties": {
+        "interaction_id": {"type": "string"},
+        "name": {"type": "string"},
+        "why_this_case": {"type": "string"},
+        "what_happens": {"type": "string"},
+        "fallback_if_refused": {"type": "string"},
+        "risk_notes": {"type": "string"},
+        "fact_refs": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "backup_interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["interaction_id", "name", "why_this_case", "what_happens", "fallback_if_refused", "risk_notes", "fact_refs"],
+        "properties": {
+          "interaction_id": {"type": "string"},
+          "name": {"type": "string"},
+          "why_this_case": {"type": "string"},
+          "what_happens": {"type": "string"},
+          "fallback_if_refused": {"type": "string"},
+          "risk_notes": {"type": "string"},
+          "fact_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "shot_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "no", "priority", "segment_ref", "scene", "shot",
+          "framing_and_audio", "volunteer_behavior", "duration_sec",
+          "location", "props", "fact_refs", "fallback_shot", "notes"
+        ],
+        "properties": {
+          "no": {"type": "integer"},
+          "priority": {"type": "string", "enum": ["must_have", "nice_to_have", "b_roll"]},
+          "segment_ref": {"type": "string"},
+          "scene": {"type": "string"},
+          "shot": {"type": "string"},
+          "framing_and_audio": {"type": "string"},
+          "volunteer_behavior": {"type": "string"},
+          "duration_sec": {"type": "integer"},
+          "location": {"type": "string"},
+          "props": {"type": "array", "items": {"type": "string"}},
+          "fact_refs": {"type": "array", "items": {"type": "string"}},
+          "fallback_shot": {"type": "string"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "interview_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question", "ask_whom", "purpose", "risk_level", "avoid"],
+        "properties": {
+          "id": {"type": "string"},
+          "question": {"type": "string"},
+          "ask_whom": {"type": "string"},
+          "purpose": {"type": "string"},
+          "risk_level": {"type": "string", "enum": ["低", "中", "高"]},
+          "avoid": {"type": "boolean"},
+          "safe_alternative": {"type": "string"}
+        }
+      }
+    },
+    "structure_90s": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["segment_id", "segment", "duration_sec", "shot_nos", "content", "emotion"],
+        "properties": {
+          "segment_id": {"type": "string"},
+          "segment": {"type": "string"},
+          "duration_sec": {"type": "integer"},
+          "shot_nos": {"type": "array", "items": {"type": "integer"}},
+          "content": {"type": "string"},
+          "emotion": {"type": "string"}
+        }
+      }
+    },
+    "editing_handoff": {
+      "type": "object",
+      "required": ["target_duration_sec", "raw_shot_total_sec", "clip_naming_rule", "editing_pacing_notes", "subtitle_hooks"],
+      "properties": {
+        "target_duration_sec": {"type": "integer"},
+        "raw_shot_total_sec": {"type": "integer"},
+        "clip_naming_rule": {"type": "string"},
+        "editing_pacing_notes": {"type": "string"},
+        "subtitle_hooks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["segment_id", "text", "fact_refs"],
+            "properties": {
+              "segment_id": {"type": "string"},
+              "text": {"type": "string"},
+              "fact_refs": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "compliance_notes": {"type": "array", "items": {"type": "string"}},
+    "missing_info": {"type": "array", "items": {"type": "string"}},
+    "quality_checks": {
+      "type": "object",
+      "required": ["facts_traceable", "shootable_one_day", "child_safe", "differentiated", "compliance_ok"],
+      "properties": {
+        "facts_traceable": {"type": "boolean"},
+        "shootable_one_day": {"type": "boolean"},
+        "child_safe": {"type": "boolean"},
+        "differentiated": {"type": "boolean"},
+        "compliance_ok": {"type": "boolean"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

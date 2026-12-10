@@ -1,0 +1,112 @@
+{
+  "video_id": "7710141065915517631",
+  "platform": "douyin",
+  "source_url": "https://www.douyin.com/video/7710141065915517631",
+  "author": "Harlow",
+  "title": "君子论迹不论心",
+  "duration_sec": 30.07,
+  "content_type": "物资交付快速打卡混剪",
+  "authenticity": "真实实拍",
+  "project_type": "助学",
+  "audience": "资助项目反馈群及抖音泛公益受众",
+  "hook_0_3s": "标题「君子论迹不论心」点题，画面直接卡点切入山苗助学物资搬运与发放现场（纯配乐+花字，原ASR为BGM歌词，已核实修正）。",
+  "character_intro": "以物资箱、受助群像为主角，不依赖单个主播个人秀，用“论迹不论心”回应大众对公益实操的质疑。",
+  "interaction": "结尾处组织现场配合“一、二”卡点合影展示交付动作。",
+  "shot_language": "30秒快剪多景别拼贴，BGM占主导，末尾保留现场收音喊口号。",
+  "interview_style": "无访谈，采用“理念金句标题 + 现场实景交付”快节奏证明模式。",
+  "pacing": "9 段对白 / 30 秒，平均 3.34 秒/段；OCR 1 帧字幕｜实测 PySceneDetect 共 2 镜，平均单镜 15.04s（最短 9.87s / 最长 20.2s）",
+  "emotional_arc": "金句回应争议 → 密集搬运发放画面 → 现场收音落点。",
+  "ending": "以19-21秒处齐声配合结尾，整体紧凑利落。",
+  "cta": "强化“看实际行动与落地结果”的项目公信力。",
+  "tags": [
+    "论迹不论心",
+    "30s交付快剪",
+    "行动证明",
+    "禁用歌词字幕提醒"
+  ],
+  "metrics": {
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "plays": null
+  },
+  "evidence": [
+    {
+      "start": 0.0,
+      "end": 4.76,
+      "text": "今秋曾去奔從天上來"
+    },
+    {
+      "start": 4.76,
+      "end": 8.52,
+      "text": "紅鞋十次三百"
+    },
+    {
+      "start": 8.52,
+      "end": 11.0,
+      "text": "如果今生有病"
+    },
+    {
+      "start": 11.0,
+      "end": 14.16,
+      "text": "如我夢中"
+    },
+    {
+      "start": 14.16,
+      "end": 16.04,
+      "text": "大家看熱情的吧"
+    },
+    {
+      "start": 16.04,
+      "end": 16.84,
+      "text": "好不好"
+    },
+    {
+      "start": 16.84,
+      "end": 18.44,
+      "text": "然後我喊第二條"
+    },
+    {
+      "start": 18.44,
+      "end": 19.0,
+      "text": "來"
+    },
+    {
+      "start": 19.92,
+      "end": 20.92,
+      "text": "一二"
+    }
+  ],
+  "keyframes": [
+    "analysis/7710141065915517631/frames/f_001.jpg",
+    "analysis/7710141065915517631/frames/f_004.jpg",
+    "analysis/7710141065915517631/frames/f_006.jpg"
+  ],
+  "transcript_path": "analysis\\7710141065915517631\\transcript.json",
+  "confidence": 0.9,
+  "notes": "自动生成草稿。content_type、authenticity、project_type、视觉维度和 CTA 需人工复核；指标未抓取。 已补充关键帧 OCR 字幕。",
+  "ocr_text": "' 这 ， ： 它多卜 《 0 六 ' ， 能 ： 过台 《 冫",
+  "ocr_hook": "' 这 ， ： 它多卜 《 0 六 ' ， 能 ： 过台 《 冫",
+  "ocr_ending": "' 这 ， ： 它多卜 《 0 六 ' ， 能 ： 过台 《 冫",
+  "ocr_frames": [
+    {
+      "frame": "f_002.jpg",
+      "text": "' 这 ， ： 它多卜 《 0 六 ' ， 能 ： 过台 《 冫"
+    }
+  ],
+  "text_source": "asr+ocr",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "orientation": "竖屏 1080×1920",
+  "shot_count": 2,
+  "avg_shot_duration_sec": 15.04,
+  "min_shot_sec": 9.87,
+  "max_shot_sec": 20.2,
+  "g06_pattern_match": "P2 物资交付快剪卡点",
+  "hook_type": "配乐开场+主题金句标题",
+  "reusable_pattern_hint": "「金句回应争议 + 30秒交付快剪」：用简短有力的理念标题开篇（如“论迹不论心”），画面全铺真实交付动作，高效建立执行力印象。",
+  "yangfan_adaptation": "✅ “少讲道理、多看行动”的30秒交付汇报思路适合做月度项目成果集锦。",
+  "compliance_warning": "⚠️ 避免让受助学生排排站喊口号或集体配合摆拍“一二”，应改为拍摄分发物资的手部特写、整理书包动作与背影。",
+  "editing_takeaways": "纯音乐配画（前18秒无解说，仅末尾留现声收尾）需要注意禁用歌词ASR自动生成字幕，改为手写1-2条项目数据短句。"
+}

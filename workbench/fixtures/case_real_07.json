@@ -1,0 +1,41 @@
+{
+  "case_id": "REAL-07",
+  "project_type": "助学",
+  "display_name": "小G-实测",
+  "province": "未披露",
+  "grade": "小学三年级",
+  "age_range": "8-10",
+  "gender": "不披露",
+  "personality": ["未提及"],
+  "physical_constraints": [],
+  "family_structure": [
+    "5口之家",
+    "祖父患肾脏重病需长期治疗",
+    "家中有1岁多幼妹，母亲在家照料孩子",
+    "全家开支由父亲在本地务工支撑"
+  ],
+  "hardship_types": ["家庭成员大病医疗负担", "单劳动力务工", "经济困难"],
+  "schooling_status": "在读（小学三年级）",
+  "daily_routine": ["在本地学校读小学三年级", "放学回家与家人日常相处"],
+  "strengths": ["未提及（需现场温和观察补充）"],
+  "emotional_anchors": ["书包与课本", "家中学习角落与生活细节"],
+  "support_received": ["公益助学评估中"],
+  "facts": [
+    {"id": "F1", "text": "在读小学三年级", "source": "本地脱敏原文第2句", "sensitive": false},
+    {"id": "F2", "text": "家庭共5口人，祖父患重病需长期在当地医院治疗，家中有1岁多幼妹，母亲在家照料孩子", "source": "本地脱敏原文第3句（按官方规则只保留疾病大类）", "sensitive": true},
+    {"id": "F3", "text": "全家开支由父亲本地务工支撑，收入微薄，日常开支、学费与医疗费用叠加造成经济困难", "source": "本地脱敏原文第3、4句", "sensitive": false}
+  ],
+  "gaps": [
+    "孩子性格特点、喜欢的学科/物件与放学后日常小事",
+    "所在省份与监护人书面出镜授权"
+  ],
+  "sensitive_removed": ["姓名", "家人姓名", "精确出生日期", "详细治疗细节"],
+  "risk_phrases_removed": [],
+  "fact_boundaries": [
+    "严禁拍摄祖父透析/治疗画面、医院单据、药盒与病历",
+    "严禁暴露真名、昵称外号、学校全名与详细住址",
+    "3 年级低龄儿童优先用书包物件/画画/课本等轻松低风险互动"
+  ],
+  "consent": {"guardian_consent": false, "media_use": "pending_confirmation"},
+  "data_note": "基于双组群资料第 4 份新增文档离线脱敏精修（2026-12-03），严格对齐官方《素材脱敏规则》，原文对照表隔离存放在 .local_private/"
+}

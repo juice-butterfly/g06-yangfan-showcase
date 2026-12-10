@@ -1,0 +1,10 @@
+# G06 工作台主题（与 research/douyin-decompose/aggregate_patterns.py 的 DESIGN_TOKENS 保持一致）
+# Streamlit 只在「当前工作目录」的 .streamlit/ 下读取本文件，
+# 因此工作区根目录也放了一份相同配置，保证两种启动方式主题一致。
+[theme]
+base = "light"
+primaryColor = "#D97742"
+backgroundColor = "#FBF7F1"
+secondaryBackgroundColor = "#F6EFE6"
+textColor = "#2B2622"
+font = "sans serif"

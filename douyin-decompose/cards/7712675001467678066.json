@@ -1,0 +1,144 @@
+{
+  "video_id": "7712675001467678066",
+  "platform": "douyin",
+  "source_url": "https://www.douyin.com/video/7712675001467678066",
+  "author": "一枳豚馒 🫐.",
+  "title": "这是我目前在朋友圈看到的一个同担发起的公益捐助，了解了一个学校，大多都是困难家庭，贫困生居多，学生都是住宿，学校食堂只有四个窗口，厕所还是旱厕，有想了解情况的可以联系我，拉你进群#公益 #橹穆 #橹穆公益 #这个世界不能没有善良的人",
+  "duration_sec": 45.74,
+  "content_type": "饭圈同担号召型图文/录屏",
+  "authenticity": "录屏转发/社群扩散",
+  "project_type": "助学",
+  "audience": "年轻社群同好（粉丝公益）",
+  "hook_0_3s": "文案用“全是住宿生、食堂只有四个窗口、厕所还是旱厕”具象场景痛点触发转发（画面为社群音乐录屏，带“麦克风已开/转发截图”字样）。",
+  "character_intro": "以“同担发起的公益捐助”拉近同好群体的心理距离，把公益转化为集体正向应援。",
+  "interaction": "通过“可联系我拉你进群”号召社群二次扩散。",
+  "shot_language": "手机竖屏录屏配合节奏配乐与聊天截图展示，46秒节奏较平缓（3.5s/段）。",
+  "interview_style": "无受助人原声，采用社群倡导者手势舞配乐/图文拼贴形式。",
+  "pacing": "13 段对白 / 46 秒，平均 3.52 秒/段；OCR 4 帧字幕｜实测 PySceneDetect 共 5 镜，平均单镜 9.15s（最短 0.6s / 最长 21.6s）",
+  "emotional_arc": "朋友圈见闻引入 → 具体学校设施痛点描述 → 同好善意共鸣与转发召唤。",
+  "ending": "以“转发截图”结束，强化传播裂变动作。",
+  "cta": "联系发起人了解情况并进群转发扩散。",
+  "tags": [
+    "具象痛点锚点",
+    "年轻社群传播",
+    "禁私群收款红线",
+    "46s图文拼贴"
+  ],
+  "metrics": {
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "plays": null
+  },
+  "evidence": [
+    {
+      "start": 0.0,
+      "end": 3.8,
+      "text": "當昆蕾來臨的時候"
+    },
+    {
+      "start": 3.8,
+      "end": 7.4,
+      "text": "請你舉起你的左手"
+    },
+    {
+      "start": 7.4,
+      "end": 10.8,
+      "text": "左手代表著放手"
+    },
+    {
+      "start": 10.8,
+      "end": 14.4,
+      "text": "她不會像昆蕾低頭"
+    },
+    {
+      "start": 14.4,
+      "end": 18.1,
+      "text": "當雨的挫折的時候"
+    },
+    {
+      "start": 18.1,
+      "end": 21.7,
+      "text": "請你舉起你的右手"
+    },
+    {
+      "start": 21.7,
+      "end": 25.1,
+      "text": "右手代表著希望"
+    },
+    {
+      "start": 25.1,
+      "end": 28.7,
+      "text": "她不會為左指發愁"
+    },
+    {
+      "start": 28.8,
+      "end": 32.6,
+      "text": "當左手拍向右手"
+    },
+    {
+      "start": 32.6,
+      "end": 36.1,
+      "text": "我們的步伐就接走"
+    },
+    {
+      "start": 36.1,
+      "end": 39.8,
+      "text": "當右手拍向左手"
+    },
+    {
+      "start": 39.8,
+      "end": 43.8,
+      "text": "我們的力量"
+    },
+    {
+      "start": 43.8,
+      "end": 45.7,
+      "text": "就有人偷"
+    }
+  ],
+  "keyframes": [
+    "analysis/7712675001467678066/frames/f_001.jpg",
+    "analysis/7712675001467678066/frames/f_005.jpg",
+    "analysis/7712675001467678066/frames/f_008.jpg"
+  ],
+  "transcript_path": "analysis\\7712675001467678066\\transcript.json",
+  "confidence": 0.9,
+  "notes": "自动生成草稿。content_type、authenticity、project_type、视觉维度和 CTA 需人工复核；指标未抓取。 已补充关键帧 OCR 字幕。",
+  "ocr_text": "克风已开\n慳髻头已关\n以头己关\n转发截图",
+  "ocr_hook": "克风已开",
+  "ocr_ending": "转发截图",
+  "ocr_frames": [
+    {
+      "frame": "f_001.jpg",
+      "text": "克风已开"
+    },
+    {
+      "frame": "f_003.jpg",
+      "text": "慳髻头已关"
+    },
+    {
+      "frame": "f_004.jpg",
+      "text": "以头己关"
+    },
+    {
+      "frame": "f_007.jpg",
+      "text": "转发截图"
+    }
+  ],
+  "text_source": "asr+ocr",
+  "width": 576,
+  "height": 1280,
+  "fps": 30.0,
+  "orientation": "竖屏 576×1280",
+  "shot_count": 5,
+  "avg_shot_duration_sec": 9.15,
+  "min_shot_sec": 0.6,
+  "max_shot_sec": 21.6,
+  "g06_pattern_match": "P3 社群口播需求共鸣（需规避私群风险）",
+  "hook_type": "具象生活设施痛点+社群同温层共鸣",
+  "reusable_pattern_hint": "「具象基础设施细节锚点 + 年轻社群同频话语」：不用空喊“环境很差”，而是说“食堂4个窗口、旱厕”这类一听就有画面感的客观细节。",
+  "yangfan_adaptation": "✅ 可借鉴年轻向社群的真诚平视语气与具体客观设施细节（如“没有热水、几张书桌”）；适合做青年月捐传播变体。",
+  "compliance_warning": "🚫 高危合规红线：公募基金会筹款视频严禁出现“私信联系个人、拉微信群个人收款”等非正规募捐引导，所有捐赠入口必须指向官方备案公益项目页面，且校名须脱敏。",
+  "editing_takeaways": "46秒社群录屏形式较粗糙，机构正式制作时应把“具体痛点文字卡片 + 脱敏实拍空镜”结合，提升画面可信质感。"
+}

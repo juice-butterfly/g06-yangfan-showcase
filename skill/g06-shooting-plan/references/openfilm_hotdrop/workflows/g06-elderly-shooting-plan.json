@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0",
+  "id": "g06-elderly-shooting-plan",
+  "name": "G06 助老拍摄与剪辑思路生成 + 片头联动（北京扬帆 P8 版）",
+  "description": "输入已脱敏的独居/困难老人档案卡 → 按体力硬过滤助老互动并采用 P8 慢陪伴结构 → 输出手机可执行拍摄思路与 90 秒适老剪辑思路文字 → 联动生成适老暖心片头。",
+  "exposedInputs": [
+    {
+      "id": "elderly_case_text",
+      "label": "已脱敏助老档案卡（严禁含真名/门牌/病历号）",
+      "description": "输入老人年龄段、体力边界（如能否久站）、日常与老物件锚点。",
+      "dataType": "text",
+      "targetNodeId": "elderly_input",
+      "targetInputPort": "text",
+      "required": true,
+      "defaultValue": "【已脱敏助老档案卡 · 陈爷爷】省份：河北｜年龄段：75-80岁｜体力约束：高龄体弱、不能久站｜F1：独居老人，把小院收拾得整整齐齐｜F2：年轻时做过木工，手巧｜F3：每天听一台用了二十年的旧收音机｜F4：喜欢在屋檐下晒太阳择菜｜F5：近期需求为冬日保暖物资与定期陪伴探访"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "elderly_input",
+      "type": "TextBlock",
+      "label": "1. 脱敏助老档案卡",
+      "state": "always",
+      "inputs": [{ "id": "text", "label": "外部档案卡", "dataType": "text", "required": false }],
+      "outputs": [{ "id": "text", "label": "助老事实文本", "dataType": "text" }],
+      "params": {
+        "text": "【已脱敏助老档案卡 · 陈爷爷】省份：河北｜年龄段：75-80岁｜体力约束：高龄体弱、不能久站｜F1：独居老人，把小院收拾得整整齐齐｜F2：年轻时做过木工，手巧｜F3：每天听一台用了二十年的旧收音机｜F4：喜欢在屋檐下晒太阳择菜｜F5：近期需求为冬日保暖物资与定期陪伴探访"
+      },
+      "position": { "x": 40, "y": 40 }
+    },
+    {
+      "id": "bg_image",
+      "type": "ImageBlock",
+      "label": "适老暖光背景图",
+      "state": "always",
+      "inputs": [],
+      "outputs": [{ "id": "images", "label": "背景图", "dataType": "image[]" }],
+      "params": {
+        "paths": ["assets/charity-bg.png"]
+      },
+      "position": { "x": 40, "y": 320 }
+    },
+    {
+      "id": "llm_elderly_plan",
+      "type": "LlmBlock",
+      "label": "2. 助老体力硬过滤与 P8 拍摄思路生成",
+      "state": "always",
+      "inputs": [{ "id": "prompt", "label": "助老档案卡", "dataType": "text", "required": true }],
+      "outputs": [{ "id": "text", "label": "助老拍摄思路", "dataType": "text" }],
+      "params": {
+        "model": "deepseek-chat",
+        "instruction": "你是公益助老短视频策划。基于脱敏助老档案卡，采用 P8「老物件引路+陪伴式慢聊+生活质感」结构：1）必须先按体力约束硬过滤（如不能久站则禁用做菜/外出逛菜地），推荐低体力陪伴互动（如 INT-104 老物件 / INT-106 屋檐择菜晒太阳 / INT-105 聊年轻手艺）；2）单次拍摄严控 40 分钟内，多拍手部与光线细节，允许自然沉默；3）严禁拍药盒/病历/门牌号，严禁追问子女不孝或丧偶伤痛；4）所有镜头注明 F 事实编号与志愿者不出镜禁区。",
+        "outputText": "【主线】一台响了二十年的旧收音机，照见老木匠整齐安静的晚年日常（主模式 P8）\n【推荐互动】INT-104 讲一件用了多年的老物件（依据 F3；低体力坐姿可拍）\n【备选互动】INT-106 屋檐下择菜晒太阳慢陪伴（F4）；INT-105 聊年轻时做木工最得意的事（F2）\n【核心必拍分镜】#1 手拧旧收音机旋钮特写+戏曲现场声（F3）→ #2 整洁小院阳光空镜（避开门牌，F1）→ #3 屋檐下坐着择菜手部特写（F4）→ #4 聊起当年木工手艺的自然微笑侧面（F2）→ #5 陪伴坐着的背影远景+克制冬日温暖包字幕落点（F5）。\n【🚫现场禁问】子女为什么不回来看您？/ 身体还有什么毛病？（改问：年轻时做木工最拿手的是哪样？）"
+      },
+      "position": { "x": 420, "y": 40 }
+    },
+    {
+      "id": "llm_elderly_editing_plan",
+      "type": "LlmBlock",
+      "label": "3. 90秒适老剪辑思路与慢节奏粗剪单",
+      "state": "always",
+      "inputs": [{ "id": "prompt", "label": "助老拍摄思路", "dataType": "text", "required": true }],
+      "outputs": [{ "id": "text", "label": "助老剪辑思路文字", "dataType": "text" }],
+      "params": {
+        "model": "deepseek-chat",
+        "instruction": "基于上游助老拍摄思路，采用 P8「老物件引路+陪伴式慢聊+生活质感」输出可直接发给 AI 导演助手或剪辑师的「90秒适老剪辑思路文字」：1）明确 S1-S5 慢节奏时长（单镜停留 4-6 秒，不快切）；2）保留老人思考停顿与自然沉默，不硬剪气口；3）保留旧收音机戏曲/小院风声作环境声留白，BGM 仅作轻铺垫并自动闪避；4）列出 3-5 条大字号适老字幕短句（≤14 字，标明 F 编号）；5）列出隐私避让与柔光虚化位（门牌号、药盒、病历绝不入镜）。",
+        "outputText": "【90秒适老剪辑思路 · P8 慢陪伴与老物件结构】\n1. 慢节奏分段与镜头停留（单镜 4-6 秒）：\n- S1 声音+物件开场（0-8s）：旧收音机旋钮手部特写 #1 + 戏曲现场声先入 2 秒，第 3 秒出暖白大字片头。\n- S2 体面日常（8-30s）：#2 阳光小院空镜（4.5s）接老木工整洁物件，展示尊严感而不卖惨。\n- S3 屋檐慢陪伴（30-62s）：#3 坐着择菜手部特写 + 老人原声慢聊（保留 1-2 秒自然思考停顿，不用快剪切碎原声，中间用院子光线空镜垫画盖跳切）。\n- S4 年轻时的小骄傲（62-78s）：#4 聊起木工手艺时的自然微笑侧面，BGM 轻推。\n- S5 陪伴落点（78-90s）：#5 志愿者并坐背影远景 + 冬日保暖包温和需求字幕落版，BGM 结尾 2 秒淡出。\n2. 声音与适老字幕（大字高对比暖白，每行 ≤14 字）：① 二十年的收音机，每天准时响起（F3）｜② 小院收拾得亮堂又体面（F1）｜③ 年轻时做的木工活，现在还记在手上（F2）｜④ 这个冬天，多一份常来陪着聊聊天的温暖（F5）。\n3. 隐私与剪辑台处理提示：全片核查 #2 小院画面确认已裁掉门牌号与村名；屋内桌面如带到药盒/医保本，使用剪辑台「原地柔光局部虚化」处理后上轨。"
+      },
+      "position": { "x": 820, "y": 40 }
+    },
+    {
+      "id": "llm_elderly_title",
+      "type": "LlmBlock",
+      "label": "4. 提炼适老大字主标题",
+      "state": "always",
+      "inputs": [{ "id": "prompt", "label": "助老剪辑思路", "dataType": "text", "required": true }],
+      "outputs": [{ "id": "text", "label": "适老主标题", "dataType": "text" }],
+      "params": {
+        "model": "deepseek-chat",
+        "instruction": "输出 1 句不超过 16 字、温暖有尊严的助老短片大字主标题，绝不卖惨，只输出标题本身。",
+        "outputText": "二十年的收音机 · 照见老木匠的体面日常"
+      },
+      "position": { "x": 1220, "y": 40 }
+    },
+    {
+      "id": "openmotion_elderly_intro",
+      "type": "OpenMotionBlock",
+      "label": "5. 生成助老开场片头（可送剪辑台）",
+      "state": "always",
+      "inputs": [
+        { "id": "title", "label": "主标题", "dataType": "text", "required": false },
+        { "id": "images", "label": "背景图", "dataType": "image[]", "required": false }
+      ],
+      "outputs": [{ "id": "shot", "label": "片头动效镜头", "dataType": "openfilm_shot" }],
+      "params": {
+        "openmotionUrl": "openmotion://local/motion-e6ac921a-f56f-4170-a2be-938cec5d028b",
+        "openmotionTitle": "适老暖光开场片头",
+        "templateId": "charity-warm-intro",
+        "title": "二十年的收音机 · 照见老木匠的体面日常",
+        "durationSec": 6,
+        "outputPath": "scenes/wf-g06-elderly-intro.html"
+      },
+      "position": { "x": 1600, "y": 140 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_e_case_to_plan",
+      "from": { "nodeId": "elderly_input", "portId": "text", "dataType": "text" },
+      "to": { "nodeId": "llm_elderly_plan", "portId": "prompt", "dataType": "text" }
+    },
+    {
+      "id": "e_e_plan_to_edit",
+      "from": { "nodeId": "llm_elderly_plan", "portId": "text", "dataType": "text" },
+      "to": { "nodeId": "llm_elderly_editing_plan", "portId": "prompt", "dataType": "text" }
+    },
+    {
+      "id": "e_e_edit_to_title",
+      "from": { "nodeId": "llm_elderly_editing_plan", "portId": "text", "dataType": "text" },
+      "to": { "nodeId": "llm_elderly_title", "portId": "prompt", "dataType": "text" }
+    },
+    {
+      "id": "e_e_title_to_om",
+      "from": { "nodeId": "llm_elderly_title", "portId": "text", "dataType": "text" },
+      "to": { "nodeId": "openmotion_elderly_intro", "portId": "title", "dataType": "text" }
+    },
+    {
+      "id": "e_e_bg_to_om",
+      "from": { "nodeId": "bg_image", "portId": "images", "dataType": "image[]" },
+      "to": { "nodeId": "openmotion_elderly_intro", "portId": "images", "dataType": "image[]" }
+    }
+  ]
+}

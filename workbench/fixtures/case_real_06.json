@@ -1,0 +1,43 @@
+{
+  "case_id": "REAL-06",
+  "project_type": "助学",
+  "display_name": "小F-实测",
+  "province": "未披露",
+  "grade": "小学三年级",
+  "age_range": "8-10",
+  "gender": "不披露",
+  "personality": ["未提及"],
+  "physical_constraints": [],
+  "family_structure": [
+    "8口之家",
+    "家中有年幼弟弟与曾接受重大手术治疗的幼妹",
+    "祖父、祖母有长期慢性病",
+    "全家收入由父亲打零工支撑"
+  ],
+  "hardship_types": ["家庭成员大病医疗负担", "老人慢性病照护", "经济困难"],
+  "schooling_status": "在读（小学三年级）",
+  "daily_routine": ["在本地学校读小学三年级", "与年幼弟妹共同生活"],
+  "strengths": ["未提及（需现场温和观察补充）"],
+  "emotional_anchors": ["书包与课本", "家中院落与弟妹日常互动"],
+  "support_received": ["公益助学评估中"],
+  "facts": [
+    {"id": "F1", "text": "在读小学三年级", "source": "本地脱敏原文第2句", "sensitive": false},
+    {"id": "F2", "text": "家庭共8口人，幼妹因重病曾赴外地医院手术并需长期服药，家中还有学龄前弟弟，祖父母有长期慢性病", "source": "本地脱敏原文第3、4、5句（按官方规则隐去详细病理与具体医疗金额）", "sensitive": true},
+    {"id": "F3", "text": "全家收入全由父亲打零工支撑，收入微薄，日常开支、学费与医疗支出叠加造成经济困难", "source": "本地脱敏原文第5句", "sensitive": false}
+  ],
+  "gaps": [
+    "孩子平时的性格、课堂兴趣、在家的日常小事与喜欢的小物件",
+    "常住省份与监护人、弟妹书面出镜授权"
+  ],
+  "sensitive_removed": ["姓名", "家人姓名", "详细病理名称", "精确出生日期", "具体医疗金额"],
+  "risk_phrases_removed": [
+    {"original": "雪上加霜", "reason": "避免渲染苦难情绪表述，改用客观事实陈述"}
+  ],
+  "fact_boundaries": [
+    "高度敏感红线：严禁展示幼妹手术伤疤、药盒、医院病历与具体药费数字",
+    "严禁描述详细病理或惨烈病情，不让孩子对着镜头说感谢",
+    "严禁暴露真名、昵称外号、学校与详细住址"
+  ],
+  "consent": {"guardian_consent": false, "media_use": "pending_confirmation"},
+  "data_note": "基于双组群资料第 3 份新增文档离线脱敏精修（2026-12-03），严格对齐官方《素材脱敏规则》，原文对照表隔离存放在 .local_private/"
+}

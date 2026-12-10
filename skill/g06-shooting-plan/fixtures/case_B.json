@@ -1,0 +1,30 @@
+{
+  "case_id": "B",
+  "project_type": "助学",
+  "display_name": "小B",
+  "province": "湖南",
+  "grade": "小学五年级",
+  "age_range": "10-11",
+  "gender": "不披露",
+  "personality": ["温和", "有耐心"],
+  "physical_constraints": [],
+  "family_structure": ["父母外出务工", "与姐姐同住", "周末照顾家里"],
+  "hardship_types": ["留守", "家庭照护负担"],
+  "schooling_status": "在读",
+  "daily_routine": ["放学后做饭", "喂鸡", "和姐姐一起写作业"],
+  "strengths": ["温和", "会照顾人", "想当老师"],
+  "emotional_anchors": ["灶台", "鸡舍", "作业本", "姐姐的旧书包"],
+  "support_received": ["助学金"],
+  "facts": [
+    {"id": "F1", "text": "放学后和姐姐一起做饭", "source": "资料原文", "sensitive": false},
+    {"id": "F2", "text": "家里养了几只鸡，需要喂食", "source": "资料原文", "sensitive": false},
+    {"id": "F3", "text": "想当老师", "source": "资料原文", "sensitive": false},
+    {"id": "F4", "text": "和姐姐共用一张书桌", "source": "资料原文", "sensitive": false}
+  ],
+  "gaps": ["父母多久回家一次", "姐姐年级", "做饭的具体分工"],
+  "sensitive_removed": ["姓名", "村名", "学校", "出生日期", "父母姓名", "残疾等级", "医疗费用"],
+  "risk_phrases_removed": [],
+  "fact_boundaries": ["不渲染劳累与苦情", "用火镜头必须有监护人陪同"],
+  "consent": {"guardian_consent": true, "media_use": "internal_only"},
+  "data_note": "基于脱敏样本构造的 v0.2 测试样例，不对应真实个人"
+}

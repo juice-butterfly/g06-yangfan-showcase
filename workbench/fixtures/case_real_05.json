@@ -1,0 +1,45 @@
+{
+  "case_id": "REAL-05",
+  "project_type": "助学",
+  "display_name": "小E-实测",
+  "province": "未披露",
+  "grade": "小学四年级",
+  "age_range": "10-12",
+  "gender": "不披露",
+  "personality": ["懂事", "有责任心", "学习刻苦"],
+  "physical_constraints": [],
+  "family_structure": [
+    "6口之家",
+    "母亲多重残疾",
+    "父亲与年长兄长在外务工，另有兄长在读本地学校，家中有年幼妹妹"
+  ],
+  "hardship_types": ["家庭成员残疾", "多子女教育开支", "经济困难"],
+  "schooling_status": "在读（本地学校小学四年级）",
+  "daily_routine": [
+    "在家帮忙照看妹妹并给母亲分担家务",
+    "刻苦学习，成绩在全班前列"
+  ],
+  "strengths": ["懂事体贴", "会照顾妹妹与分担家务", "学习刻苦、成绩靠前"],
+  "emotional_anchors": ["照看妹妹的日常互动", "帮母亲搭手做家务", "书桌与课本"],
+  "support_received": ["公益助学评估中"],
+  "facts": [
+    {"id": "F1", "text": "在读小学四年级，学习刻苦，成绩在全班前列", "source": "本地脱敏原文第2、6句", "sensitive": false},
+    {"id": "F2", "text": "家庭共6口人，母亲为多重残疾，父亲与一名年长兄长在外务工，另有兄长在本地学校就读", "source": "本地脱敏原文第3、4句", "sensitive": true},
+    {"id": "F3", "text": "平时十分懂事，在家会帮忙照看妹妹，并给母亲分担家务", "source": "本地脱敏原文第6句", "sensitive": false},
+    {"id": "F4", "text": "家庭收入微薄，日常开支与学费叠加造成经济困难", "source": "本地脱敏原文第5句", "sensitive": false}
+  ],
+  "gaps": [
+    "分担的具体家务内容（择菜/做饭/清扫）与妹妹年龄",
+    "孩子个人兴趣爱好与喜欢的小物件",
+    "所在省份与监护人、妹妹的书面出镜授权"
+  ],
+  "sensitive_removed": ["姓名", "家人姓名", "学校名", "残疾等级", "精确出生日期"],
+  "risk_phrases_removed": [],
+  "fact_boundaries": [
+    "严禁拍摄母亲残疾细节、残疾证或低保公示",
+    "不拍试卷具体分数排名，妹妹出镜须获监护人书面同意",
+    "严禁暴露真名、昵称外号与学校全名"
+  ],
+  "consent": {"guardian_consent": false, "media_use": "pending_confirmation"},
+  "data_note": "基于双组群资料第 2 份新增文档离线脱敏精修（2026-12-03），严格对齐官方《素材脱敏规则》，原文对照表隔离存放在 .local_private/"
+}

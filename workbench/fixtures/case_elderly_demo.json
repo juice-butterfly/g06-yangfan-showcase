@@ -1,0 +1,31 @@
+{
+  "case_id": "ELDER-DEMO-01",
+  "project_type": "助老",
+  "display_name": "陈爷爷",
+  "province": "河北",
+  "grade": "不适用",
+  "age_range": "75-80",
+  "gender": "男",
+  "personality": ["温和", "安静", "讲规矩"],
+  "physical_constraints": ["高龄体弱", "不能久站"],
+  "family_structure": ["独居老人", "日常自己照料起居"],
+  "hardship_types": ["独居", "高龄", "生活条件简朴"],
+  "schooling_status": "不适用",
+  "daily_routine": ["清晨在门口晒太阳", "自己择菜做简单午饭", "听旧收音机里的戏曲"],
+  "strengths": ["年轻时做过木工", "手巧爱干净", "把院子收拾得整整齐齐"],
+  "emotional_anchors": ["用了二十年的旧收音机", "窗台上的搪瓷杯", "小院里的几畦青菜"],
+  "support_received": ["冬日温暖包", "定期志愿者探访"],
+  "facts": [
+    {"id": "F1", "text": "75-80 岁独居老人，平时把小院收拾得很整齐", "source": "模拟助老走访记录", "sensitive": false},
+    {"id": "F2", "text": "年轻时做过木工，动手能力强", "source": "模拟助老走访记录", "sensitive": false},
+    {"id": "F3", "text": "每天喜欢听一台用了二十年的旧收音机", "source": "模拟助老走访记录", "sensitive": false},
+    {"id": "F4", "text": "行动偏慢不能久站，喜欢在屋檐下晒太阳和择菜", "source": "模拟助老走访记录", "sensitive": false},
+    {"id": "F5", "text": "近期帮扶需求为冬日保暖物资与定期陪伴探访", "source": "模拟助老走访记录", "sensitive": false}
+  ],
+  "gaps": ["老照片是否保存完好", "最喜欢的戏曲剧种", "是否有亲属需共同签署授权"],
+  "sensitive_removed": ["真实姓名", "详细村名与门牌号", "联系电话", "慢性病历"],
+  "risk_phrases_removed": [],
+  "fact_boundaries": ["不拍药盒与病历", "不追问子女去向或过往伤痛", "不安排久站或外出长距离走动"],
+  "consent": {"guardian_consent": true, "media_use": "internal_only"},
+  "data_note": "依据北京扬帆 11.19 需求沟通会口径构造的助老演示样例，用于弥补当前缺少助老原始文档的空白"
+}

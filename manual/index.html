@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>G06 北京扬帆公益基金会 · 机构使用说明书 v2.0</title>
+<style>
+  :root { --bg:#FBF7F1; --surface:#FFFFFF; --surface-2:#F6EFE6; --line:#EADFD2; --ink:#2B2622; --ink-2:#6B6158; --accent:#D97742; --accent-ink:#A8522A; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 56px; background:var(--bg); color:var(--ink); font-family:"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.75; }
+  .topbar { max-width:960px; margin:0 auto 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-block; padding:8px 16px; border-radius:10px; text-decoration:none; font-size:13px; font-weight:600; border:1px solid var(--line); background:var(--surface); color:var(--ink); }
+  .btn-primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .doc { max-width:960px; margin:0 auto; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:32px 36px; box-shadow:0 1px 3px rgba(43,38,34,.06); }
+  h1 { font-family:"Songti SC","SimSun",serif; font-size:26px; margin:0 0 14px; color:var(--ink); border-bottom:2px solid var(--line); padding-bottom:12px; }
+  h2 { font-family:"Songti SC","SimSun",serif; font-size:20px; margin:28px 0 10px; color:var(--accent-ink); border-left:4px solid var(--accent); padding-left:10px; }
+  h3 { font-size:16px; margin:18px 0 8px; color:var(--ink); }
+  p { margin:8px 0; font-size:14.5px; color:var(--ink); }
+  ul { margin:8px 0 12px; padding-left:22px; }
+  li { margin:5px 0; font-size:14px; }
+  code { background:var(--surface-2); padding:2px 6px; border-radius:6px; font-family:Consolas,monospace; font-size:13px; color:#7c3a1a; }
+  pre { background:#2B2622; color:#FBF7F1; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.5; }
+  pre code { background:transparent; color:inherit; padding:0; }
+  hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+  .tbl-wrap { overflow-x:auto; margin:14px 0; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--surface-2); font-weight:700; }
+  @media (max-width:680px) { .doc { padding:20px 16px; } }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="btn" href="../index.html">← 返回 G06 项目聚合主页</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn" href="../dashboard/breakdown_report.html">打开爆款拆解看板</a>
+      <a class="btn btn-primary" href="https://github.com/juice-butterfly/g06-yangfan-showcase/releases/download/v2.0/G06-Yangfan-Institution-Manual-v2.0.docx">下载 Word 排版版 (.docx)</a>
+    </div>
+  </div>
+  <article class="doc">
+    <h1>暖阳公益视频工坊 × G06 公益拍摄与剪辑助手 · 机构使用说明书（v2.0）</h1>
+<p><strong>适用机构</strong>：北京扬帆公益基金会（内容传播与筹款视频团队）</p>
+<p><strong>适用角色</strong>：专职剪辑师（主用户）、一线走访志愿者（现场执行）、项目与合规负责人（人工终审）</p>
+<p><strong>团队研发分工</strong>：张国志（脱敏校验、拍摄与剪辑双思路、互动知识库、素材打标与抖音爆款拆解工作台）× 刘慧涛（《暖阳公益视频工坊》桌面端、AI 看片粗剪台、原地隐私保护、<code>.charitykey</code> 配置分享与一键成片引擎）</p>
+<p><strong>版本与日期</strong>：v2.0 · 2026-12-10</p>
+<hr/>
+<h2>一、这套工具解决什么问题，明确不做什么</h2>
+<h3>1.1 解决的 5 个一线痛点</h3>
+<ul>
+<li><strong>拍摄无脚本、废片率高</strong>：一线志愿者下乡前拿到「一页式手机拍摄单」，明确 8–12 个必拍分镜、9:16 竖屏构图收音要点和「志愿者不出镜禁区」，大幅减少废片与过度出镜。</li>
+<li><strong>仅有拍摄思路、剪辑衔接断层</strong>：桌面端 G06 工作流同步输出「90 秒剪辑思路与粗剪节奏单」，写明 S1–S5 分段时长、A-Roll 受访原声与 B-Roll 手部/环境空镜交替方案、BGM 闪避点与留白秒数、暖白字幕短句及隐私虚化提醒，剪辑师与 AI 导演助手均可直接照单粗剪。</li>
+<li><strong>成片同质化、套路易疲劳</strong>：内置 <strong>8 个结构模式</strong>（助学默认 P7、助老默认 P8）与 <strong>20 条分龄分体力互动库</strong>（覆盖 7–18 岁助学与 60+ 岁助老），并配有本地工作台 <strong>Tab 4「抖音链接拆解」</strong>——持续把全网高赞公益片的钩子与节奏一键反哺给桌面端 AI 助手，避免千篇一律。</li>
+<li><strong>素材散乱、粗剪与脱敏耗时久</strong>：桌面端支持跨盘零拷贝秒挂原片、AI 自动看片与原地柔光隐私保护（默认本地 FFmpeg 局部虚化），辅以独立脚本 <code>tag_raw_footage.py</code> 自动切镜打标并导出 <strong>剪映专业版</strong> 粗剪草稿骨架。</li>
+<li><strong>脱敏与合规全靠人工肉眼盯</strong>：原始家庭资料先在本机离线脱敏（严格对齐机构《素材脱敏规则》），输出方案再过 14 分确定性代码硬校验，自动拦截编造事实、隐私残留、卖惨词与高危采访问题。</li>
+</ul>
+<h3>1.2 三条明确不做（红线边界）</h3>
+<ul>
+<li><strong>不做全自动 AI 无人成片</strong>：AI 仅负责拍摄/剪辑思路、素材标记、粗剪草稿与包装片头，最终叙事温度与成片精剪由机构剪辑师把关。</li>
+<li><strong>不用 AI 生成或替代真实受助人</strong>：桌面端画布中的生图/插画与 OpenMotion 动效模块仅用于片头片尾包装、数据成果卡或对敏感镜头的暖色水彩脱敏替代，严禁生成虚假受助人正脸或伪造苦难画面。</li>
+<li><strong>不替代机构人工合规终审</strong>：所有校验脚本与 AI 助手只输出「风险清单与修改建议」，绝不给出“已合规”结论，最终发布须经机构负责人人工确认。</li>
+</ul>
+<hr/>
+<h2>二、30 分钟端到端标准工作流（全团队闭环）</h2>
+<div class='tbl-wrap'><table><thead><tr><th>环节</th><th>执行人</th><th>使用工具（所属模块）</th><th>核心产出物</th><th>预计耗时</th></tr></thead><tbody>
+<tr><td>1. 本地离线脱敏</td><td>剪辑师 / 运营</td><td><code>mask_doc.py</code> 或工作台 <code>app.py</code> Tab 1（张国志）</td><td>零隐私脱敏档案卡（<code>case_*.json</code>）</td><td>3 分钟</td></tr>
+<tr><td>2. 生成拍摄与剪辑双思路</td><td>剪辑师 / 运营</td><td>桌面端画布 P7/P8 或工作台 Tab 2（双人协作）</td><td>一页式拍摄单 + 90 秒剪辑思路文字</td><td>5 分钟</td></tr>
+<tr><td>3. 14 分硬校验与渲染</td><td>剪辑师 / 运营</td><td><code>validate_plan.py</code> + <code>render_field_card.py</code>（张国志）</td><td>手机/打印版 <code>field_card.html</code> + <code>editing_sheet.csv</code></td><td>2 分钟</td></tr>
+<tr><td>4. 现场手机拍摄</td><td>一线志愿者</td><td>手机打开 <code>field_card.html</code> 逐镜打勾（张国志）</td><td>9:16 竖屏实拍原片</td><td>1 个拍摄日</td></tr>
+<tr><td>5. 智能粗剪与隐私保护</td><td>专职剪辑师</td><td>《暖阳公益视频工坊》剪辑台（刘慧涛）+ 工作台 Tab 5 / <code>tag_raw_footage.py</code></td><td>含隐私虚化、<code>-16 LUFS</code> 混音的成片 MP4 或剪映草稿</td><td>省时 60%+</td></tr>
+<tr><td>6. 抖音爆款拆解反哺</td><td>运营 / 剪辑师</td><td><code>python decompose_server.py</code> 一体页（张国志），或工作台 <code>app.py</code> Tab 4</td><td><code>breakdown_report.html</code> + <code>g06-douyin-learned-patterns.md</code></td><td>按月 15 分钟</td></tr>
+<tr><td>7. 人工合规终审</td><td>项目负责人</td><td>人工终审勾选单</td><td>确认书面授权、脱敏与平台公益规则后发布</td><td>5 分钟</td></tr>
+</tbody></table></div>
+<hr/>
+<h2>三、开箱安装与 30 秒配置（零环境依赖，国内直连）</h2>
+<h3>3.1 启动《暖阳公益视频工坊》桌面端</h3>
+<ul>
+<li>将完整交付包解压到<strong>浅层可写路径</strong>（推荐 <code>D:\暖阳公益\</code>，避开只读的 <code>C:\Program Files</code> 及过深中文嵌套路径）。</li>
+<li>进入 <code>暖阳公益视频工坊-V1-Demo\</code> 目录，直接双击 <strong><code>暖阳公益视频工坊.exe</code></strong> 即可启动。</li>
+<li><strong>零环境依赖</strong>：已完整内置运行环境与 <code>ffmpeg.exe</code> / <code>ffprobe.exe</code>（位于 <code>resources\bin\</code>），<strong>无需安装 Node.js、Python 或 WSL2，也无需手动拷贝 FFmpeg</strong>。</li>
+<li>首次冷启动会在后台拉起本地剪辑引擎、AI 桥接服务与 1,182 套离线 OpenMotion 动效库，请耐心等待 <strong>10–15 秒</strong>。如 Windows 防火墙弹窗提示，仅勾选「专用网络」放行本机回环（<code>127.0.0.1</code>）即可；所有原片均在本机处理，绝不主动上传原视频。</li>
+<li><strong>跨平台说明</strong>：当前交付包为 Windows x64 绿色便携版；后端与工具链已完成 macOS（<code>darwin</code>）跨平台代码适配，如有机构成员使用 Mac，后续可在 macOS 环境下直接打包出 <code>.dmg</code> 安装包。</li>
+</ul>
+<h3>3.2 团队 30 秒配置国产大模型与语音转写（支持配置码分享）</h3>
+<p>点击桌面端右上角 <strong>「设置」</strong>，任选以下两种方式之一完成配置：</p>
+<ul>
+<li><strong>方式 1：管理员导出 <code>.charitykey</code> 配置码（推荐公益团队共享，3 秒激活）</strong></li>
+<li><strong>管理员</strong>：配好 API 后点 <strong>「设置」→ 顶部「我是管理员：导出配置码」</strong>，生成加密的 <code>.charitykey</code> 文件或复制 <code>CHARITYKEY-V1:...</code> 激活码发给同事（不含明文密钥，可选设领取口令）。</li>
+<li><strong>同事</strong>：打开软件点右上角 <strong>「设置」</strong>，拖入 <code>.charitykey</code> 文件或粘贴激活码，点击 <strong>「一键激活」</strong> 即可直接使用。</li>
+<li><strong>方式 2：自助填入多模型档案（切换厂商不覆盖旧密钥）</strong></li>
+<li>支持同时保存并在右上角一键切换：<strong>DeepSeek</strong>（<code>deepseek-flash</code> 支持原生看片 / <code>deepseek-chat</code>）、<strong>豆包（火山方舟）</strong>（<code>doubao-seed-1-6</code> 等）、<strong>智谱 GLM</strong>（<code>glm-4v-flash</code> / <code>glm-4-flash</code>）、<strong>Kimi（月之暗面）</strong>（<code>moonshot-v1-32k</code>）。</li>
+<li><strong>语音转写（ASR）配置</strong>：在 <strong>「设置 → 语音与字幕」</strong> 选择内置预设 <strong>硅基流动 SenseVoice</strong> 或 <strong>智谱 GLM-ASR</strong>，填 Key 测试连通即可让 AI 自动听懂采访原声并出句级字幕；<strong>无 ASR Key 时也不编造台词</strong>，可直接在左侧素材预览弹窗试听后把准确秒数告诉 AI 截取。</li>
+</ul>
+<h3>3.3 启动全流程工作台与抖音拆解一体页（免配置网页工具）</h3>
+<p>交付包外层附带 <code>G06_辅助脚本与Skill套件\</code>（需本机安装 Python 3.10+）：</p>
+<ul>
+<li><strong>6 标签页全流程暖色工作台</strong>（<code>03_脱敏校验与工作台\</code>）：直接双击 <strong><code>启动_G06全功能工作台.bat</code></strong>（或命令行执行 <code>streamlit run app.py</code>），浏览器会自动打开 <strong>6 标签页完整工作台</strong>：</li>
+<li>Tab 1 离线脱敏 → Tab 2 互动匹配与思路生成 → Tab 3 14 分硬校验与拍摄单 → Tab 4 抖音拆解与看板反哺 → <strong>Tab 5 实拍原片打标与剪映粗剪骨架</strong> → <strong>Tab 6 桌面端一键热加载与 Skill 规范体检</strong>；</li>
+<li>即使暂不填任何 API Key，也能在 Tab 2 复制完整 Prompt 到豆包网页版 / Trae 使用。</li>
+<li><strong>零依赖抖音拆解一体页</strong>（<code>04_素材打标与爆款拆解\</code>）：直接双击 <strong><code>启动_抖音拆解一体页.bat</code></strong>（或执行 <code>python decompose_server.py</code>），浏览器自动打开 <code>http://127.0.0.1:8710/</code>，支持链接 / 飞瓜表 / 本地目录三路输入与实时滚动日志。</li>
+</ul>
+<hr/>
+<h2>四、六大核心场景操作指南</h2>
+<h3>场景 1：原始家庭资料纯本地离线脱敏（红线第一步）</h3>
+<p>收到志愿者或地方机构发来的 <code>.doc</code> / <code>.docx</code> / <code>.txt</code> 原始档案后，<strong>严禁直接发给任何外部大模型</strong>，先在本地工作台 <strong>Tab 1</strong> 或命令行执行离线脱敏：</p>
+<pre><code>python mask_doc.py --input &quot;原始家庭情况.doc&quot; --case-id &quot;REAL-08&quot; --alias &quot;小H&quot; --project-type &quot;助学&quot; --out-card &quot;case_real_08.json&quot;</code></pre>
+<p>严格按机构《素材脱敏规则》自动处理并二次扫描：</p>
+<ul>
+<li>姓名与家人姓名 → 化名或亲属称谓（<strong>严禁沿用原文昵称、小名、学校外号</strong>）；</li>
+<li>身份证号、银行卡号、社保/医保编号、手机号、微信/QQ → 全部清除；</li>
+<li>住址 → 最多保留省市，清除村镇、楼栋与门牌号；</li>
+<li>学校、班级、幼儿园、医院名称、床位号 → 统一替换为 <strong>「本地学校 / 当地医院」</strong>；</li>
+<li>病症与残疾等级 → 仅保留大类，清除具体检查数值与具体低保/负债/医疗金额；</li>
+<li>原文替换对照表仅留存在本机 <code>.local_private\</code> 隔离目录，绝不随交付包外传。</li>
+</ul>
+<h3>场景 2：一键生成「拍摄思路 + 剪辑思路文字」双联方案</h3>
+<ul>
+<li><strong>方式 A（在桌面端《暖阳公益视频工坊》「画布」操作）</strong>：</li>
+<li>顶部切到 <strong>「画布」</strong>，左上角下拉框选择 <strong>「G06 助学拍摄与剪辑思路生成 + 片头联动（北京扬帆 P7 版）」</strong> 或 <strong>「G06 助老拍摄与剪辑思路生成 + 片头联动（北京扬帆 P8 版）」</strong>；</li>
+<li>点击节点 1「脱敏档案卡输入」，粘贴本地脱敏后的事实文本（带 <code>F1/F2...</code> 编号）；</li>
+<li>点击蓝色 <strong>「▶ 运行画布」</strong>，依次产出：</li>
+<li><strong>节点 2（拍摄思路）</strong>：1 个主互动 + 2 个备选互动 + 8–12 个单人手机分镜 + 5–8 个采访问题与禁问红线；</li>
+<li><strong>节点 3（90 秒剪辑思路与粗剪节奏单）</strong>：明确 S1–S5 分段时长、A-Roll 原声与 B-Roll 手部/环境空镜垫画、BGM 闪避与 2 秒呼吸留白、≤16 字暖白字幕短句及需柔光虚化的镜头清单；</li>
+<li><strong>节点 4–5（克制片头生成）</strong>：自动提炼 16 字内暖心片头主标题，生成可一键「送到剪辑台」的开场动效。</li>
+<li>点击节点 3 右侧复制「90 秒剪辑思路文字」，切到 <strong>「剪辑」</strong> 标签页直接发给右侧 <strong>「AI 剪辑导演助手」</strong>，即可要求 AI 严格按该节奏执行粗剪。</li>
+<li><strong>方式 B（走 14 分确定性硬校验 + 生成手机拍摄单）</strong>：</li>
+</ul>
+<p>在工作台 <code>app.py</code> <strong>Tab 2–3</strong> 或命令行运行：</p>
+<pre><code>  python validate_plan.py --case case_real_08.json --plan plan.json
+  python render_field_card.py --case case_real_08.json --plan plan.json --out ./out_08</code></pre>
+<p>生成 <code>field_card.html</code>（志愿者手机打开或 A4 打印，含勾选框与红框禁问警示）、<code>field_card.md</code>（飞书群粘贴版）和 <code>editing_sheet.csv</code>（剪辑场记映射表）。</p>
+<h3>场景 3：桌面端《暖阳公益视频工坊》剪辑台 4 步成片流</h3>
+<ul>
+<li><strong>新建空白工程 &amp; 零拷贝挂载原片</strong>：左侧 <strong>「素材」</strong> 栏直接挂载本地视频文件夹（不复制大文件、不占双倍硬盘）或故事文档；点击缩略图可在预览弹窗试听原声并手动拉入出点。</li>
+<li><strong>右侧 AI 导演一键看片粗剪</strong>：输入主题或粘贴画布产出的「90 秒剪辑思路」，AI 自动抽帧看片、听采访原声并完成分段旁白 + 原声交替粗剪（自动用静音 B-Roll 空镜垫掉采访跳剪、<code>-16 LUFS</code> 广播级响度均衡、BGM 自动闪避并仅保留 1 条 BGM 轨、顶层清晰大字字幕），默认坚持<strong>实拍原色、零花哨特效</strong>。执行途中可随时输入纠偏并按 Enter「⚡ 打断并发送」。</li>
+<li><strong>原地隐私保护 &amp; 常驻公益曲库</strong>：</li>
+<li>对粗剪标出的敏感正脸镜头，直接点击 <strong>「隐私保护」</strong> 留在剪辑台原地处理（<strong>默认推荐：本地 FFmpeg 柔光局部虚化</strong>几秒出片；或后台生成暖色手绘水彩插画），左右对比确认后一键替换并支持撤回；</li>
+<li>左侧 <strong>「音乐」</strong> 栏支持导入无版权 MP3/WAV 至 <strong>「我的常驻公益曲库」</strong>（跨工程永久复用），点 <code>+</code> 一键铺满全片并结尾 2 秒淡出；<strong>「OpenMotion 动效库」</strong> 内置 1,182 套离线动效与 8 套公益专栏模板（四宫格、竖屏包装、采访名牌、数据卡片等）可一键上轨。</li>
+<li><strong>一键整理轨道 &amp; 防翻车导出</strong>：导出前点顶部 <strong>「整理轨道」</strong> 自动归位串轨并清理幽灵尾段；点 <strong>「导出 MP4」</strong> 自动运行极速体检，发现异常可一键修复后直接本地导出成片（也支持导出 <strong>剪映草稿</strong> 继续精剪）。</li>
+</ul>
+<h3>场景 4：志愿者回传原片自动切镜打标 + 剪映粗剪骨架</h3>
+<p>如前期习惯在 <strong>剪映专业版</strong> 精剪，收到志愿者几十条零散手机素材后，可直接在 <strong>工作台 Tab 5「5. 原片打标与剪映骨架」</strong> 点鼠标完成（选好本地视频文件夹、可选关联拍摄思路、勾选导出剪映草稿点运行即可），也支持命令行执行：</p>
+<pre><code>python tag_raw_footage.py --footage-dir &quot;&lt;素材目录&gt;&quot; --plan &quot;plan.json&quot; --out-dir &quot;./editing_pack&quot; --export-jianying &quot;./jianying_drafts&quot; --draft-name &quot;G06_RoughCut&quot;</code></pre>
+<p>自动检测清晰度、过曝/过暗、手持抖动与横竖屏，输出带理由的 <code>editing_outline.md</code> / <code>footage_tags.csv</code>，并直接生成剪映草稿骨架（加 <code>--with-asr</code> 可同步转写采访金句）。</p>
+<h3>场景 5：防同质化——抖音链接 / 爆款拆解并一键反哺桌面端</h3>
+<p>为防止长期复用固定结构产生审美疲劳，系统保留两条合规拆解路径，除工作台入口外，<strong>另有一套「抓取 + 拆解 + 看板」一体页</strong>（零额外依赖）：</p>
+<ul>
+<li><strong>一体页（最省事，抓取与看板同一个页面）</strong>：在 <code>research/douyin-decompose</code> 目录执行 <code>python decompose_server.py</code>，浏览器自动打开 <code>http://127.0.0.1:8710/</code>：</li>
+<li>页面顶部「00 抓取与拆解」，数据来源三选一：</li>
+<li><strong>抖音分享链接</strong>：每行一条粘贴；</li>
+<li><strong>飞瓜 / 蝉妈妈导出表</strong>：点「选择文件」直接上传 <code>.csv</code> / <code>.xlsx</code>（也可粘贴本机路径）；</li>
+<li><strong>本地素材目录</strong>：下拉框自动列出工作区里已下载的素材目录（如双组群资料下五个孩子的视频，标注各自视频数），也可手填路径；</li>
+<li>可填 <strong>豆包 ARK API Key</strong>（密码框，只在本次运行的子进程环境变量里生效，不写盘、不进日志）；留空则 auto 模式：有环境变量走豆包，没有只导出 Prompt；</li>
+<li>页面内实时滚动运行日志，跑完自动重算看板，下方 01–04 版块立即出现新样本，无需再切页面；</li>
+<li>只改了看的、没改拆的：抓取任务仍复用 <code>auto_decompose.py</code> 的双路径链路，产物与工作台完全一致。</li>
+<li><strong>可视化操作（工作台内）</strong>：启动 <code>streamlit run app.py</code>，切换到 <strong>Tab 4「4. 抖音链接拆解与反哺桌面端」</strong>：</li>
+<li><strong>路径 B（零费用日常积累）</strong>：剪辑师刷抖音看到优质公益片，复制分享链接每行一条贴入文本框；</li>
+<li><strong>路径 A（付费数据平台批量筛选）</strong>：上传飞瓜/蝉妈妈导出的 <code>.csv</code> / <code>.xlsx</code>；</li>
+<li>点击 <strong>「开始自动拆解并刷新看板」</strong>，管线自动完成增量去重 → 拉取视频与公开互动数据 → <code>PySceneDetect</code> 切镜 → <code>faster-whisper</code> 转写 → <code>RapidOCR</code> 字幕识别 → 视觉结构提炼，并在页面直接预览 <code>breakdown_report.html</code>；</li>
+<li>点击 <strong>「一键写入桌面端热加载目录」</strong>，自动把新拆解的高赞开场钩子、节奏与互动生成 <code>g06-douyin-learned-patterns.md</code> 写入《暖阳公益视频工坊》的 <code>user-workspace\skills\</code>，重启或刷新桌面端即可让 AI 助手学会最新爆款手法（同时也可继续使用命令行 <code>python auto_decompose.py --links links.txt</code> 或 <code>--csv &lt;导出表&gt;</code>）。</li>
+</ul>
+<h3>场景 6：Trae 全功能 Skill（v1.0）与桌面端热加载扩展</h3>
+<ul>
+<li>在 Trae 中将 <code>01_Trae_Skill\g06-shooting-plan-skill-v1.0.zip</code> 解压到 <code>.trae/skills/g06-shooting-plan/</code>，即完整覆盖脱敏、P7/P8 拍摄与 90 秒剪辑思路、14 分硬校验、原片打标导出剪映、抖音拆解一体页与桌面端热加载全部 6 大场景（或直接在工作台 <strong>Tab 6</strong> 一键运行 <code>audit_skill.py</code> 自检并同步桌面端）。</li>
+<li>在桌面端 <code>user-workspace\</code> 下（绿色版位于 <code>.exe</code> 同级目录，只读目录安装时位于 <code>%APPDATA%\暖阳公益视频工坊\user-workspace\</code>），放入 <code>workflows/</code>、 <code>templates/</code> 或 <code>skills/</code> 的自定义文件全部支持<strong>热加载</strong>，无需重新打包软件。</li>
+</ul>
+<hr/>
+<h2>五、发布前机构人工终审勾选清单</h2>
+<p>每条筹款视频发布前，请项目与合规负责人逐项人工打勾确认：</p>
+<ul>
+<li>☐ 已取得受助人监护人（助学）或老人本人及家属（助老）书面知情同意；</li>
+<li>☐ 全片画面、字幕、口播与文件名均无真实姓名、昵称外号、村镇名、学校全名、具体医院名、班级床位号、证件/联系方式及具体金额；</li>
+<li>☐ 未拍摄作业本姓名分数、奖状姓名、低保公示、残疾证、病历单、药盒、车牌与站牌，敏感正脸已做原地柔光虚化或插画替代；</li>
+<li>☐ 无哭泣、下跪、念感谢词、被迫拥抱、渲染苦难或「转发就能改变命运」等违规表述；</li>
+<li>☐ 志愿者未过度出镜抢主角戏，所有画面与字幕事实均可在脱敏档案卡中逐条溯源；</li>
+<li>☐ 背景音乐已确认可商用授权，符合抖音平台最新公益内容合规规范。</li>
+</ul>
+<hr/>
+<h2>六、常见问题排查（FAQ）</h2>
+<ul>
+<li><strong>双击 <code>暖阳公益视频工坊.exe</code> 后界面空白几秒？</strong></li>
+</ul>
+<p>正常现象。首次冷启动需要 10–15 秒初始化本地剪辑与 1,182 套 OpenMotion 动效引擎，稍等即可进入。</p>
+<ul>
+<li><strong>画布运行后文案仍是示范文本没有更新？</strong></li>
+</ul>
+<p>请检查右上角「设置」是否已导入 <code>.charitykey</code> 配置码或填入有效的国产大模型 Key；未填 Key 时软件运行在安全离线演示模式，仅展示内置示范文本（包含新增节点 3 的完整 90 秒剪辑思路示范）。</p>
+<ul>
+<li><strong>软件内看不到「按抖音链接分析」按钮？</strong></li>
+</ul>
+<p>桌面端专注本地安全剪辑与不联网处理；抖音链接拆解与看板生成统一走本地一体页 <code>python decompose_server.py</code>（抓取与看板同一页面），或工作台 <code>streamlit run app.py</code> 的 <strong>Tab 4</strong>。拆解完成后点击一键写入桌面端即可在软件里调用最新爆款规律。</p>
+<ul>
+<li><strong>画布生成了拍摄与剪辑思路后，怎么直接让右侧 AI 助手照着剪？</strong></li>
+</ul>
+<p>点击画布节点 3「90 秒剪辑思路与粗剪节奏单」复制文本，切到顶部 <strong>「剪辑」</strong> 标签页粘贴进右侧 AI 对话框并附上已挂载的素材文件夹即可；工作进行中随时可打字按 Enter「⚡ 打断并发送」微调。</p>
+<ul>
+<li><strong>没有语音转写（ASR）Key，如何防止 AI 写错受访者原话？</strong></li>
+</ul>
+<p>双击左侧视频缩略图打开「素材预览弹窗」，人工试听后记下金句的准确起止秒数发给 AI（例如「截取 12s–18s 原声，字幕写……」），即可零误差精准落轨。</p>
+<ul>
+<li><strong>解压压缩包很慢或提示路径太长？</strong></li>
+</ul>
+<p>因离线内置了完整依赖与 1,182 套动效资产（约 1.27 万个小文件），请直接解压到磁盘浅层目录（如 <code>D:\暖阳\</code>），不要直接解压到桌面上过长的中文子目录中。</p>
+  </article>
+</body>
+</html>

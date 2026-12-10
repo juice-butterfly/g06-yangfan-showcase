@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一页式现场拍摄单 - 小A</title>
+<style>
+  :root { --ink:#1f2937; --muted:#4b5563; --line:#d1d5db; --accent:#0f766e; --danger:#b91c1c; --bg:#f9fafb; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC",sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:16px; line-height:1.5; }
+  .wrap { max-width:900px; margin:0 auto; background:#fff; padding:20px 24px; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  header { border-bottom:2px solid var(--accent); padding-bottom:10px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:8px; }
+  h1 { font-size:20px; margin:0; color:#111827; }
+  .meta { font-size:13px; color:var(--muted); }
+  .print-btn { background:var(--accent); color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:13px; }
+  .story-box { background:#f0fdfa; border-left:4px solid var(--accent); padding:10px 14px; border-radius:4px; margin-bottom:14px; }
+  .story-main { font-size:16px; font-weight:700; margin-bottom:4px; }
+  h2 { font-size:15px; margin:16px 0 8px; padding-left:8px; border-left:3px solid var(--accent); }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:720px) { .grid-2 { grid-template-columns:1fr; } body { padding:8px; } .wrap { padding:14px; } }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .danger-card { border:1px solid #fecaca; background:#fef2f2; border-radius:8px; padding:10px 12px; }
+  .danger-card h3 { margin:0 0 6px; font-size:14px; color:var(--danger); }
+  .shot-card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:8px; break-inside:avoid; }
+  .shot-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+  .chk-wrap { cursor:pointer; font-size:14px; }
+  .badges { display:flex; gap:5px; flex-wrap:wrap; }
+  .tag { font-size:11px; padding:2px 7px; border-radius:99px; font-weight:600; }
+  .tag.seg { background:#f3f4f6; color:#374151; }
+  .tag.dur { background:#fef3c7; color:#92400e; }
+  .tag.fact { background:#ecfdf5; color:#065f46; }
+  .shot-body { font-size:13px; }
+  .warn-line { color:var(--danger); }
+  .muted { color:var(--muted); font-size:12px; }
+  .alt { color:#065f46; font-size:12px; margin-top:2px; }
+  ul { margin:4px 0; padding-left:18px; font-size:13px; }
+  li { margin-bottom:5px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#f3f4f6; }
+  @media print {
+    body { background:#fff; padding:0; }
+    .wrap { box-shadow:none; padding:0; max-width:none; }
+    .print-btn { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>公益现场拍摄单 · 小A（助学）</h1>
+      <div class="meta">案例编号：A ｜ 湖南 小学四年级 9-10 ｜ 模式：P7 日常切片 + 物件锚点 + 轻互动回环 + P6</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">打印 / 存为 PDF</button>
+  </header>
+
+  <div class="story-box">
+    <div class="story-main">主线：他每天独自坐乡村大巴上学，独立是重复发生的小事</div>
+    <div class="meta">目标感受：让观众感受到日常里的独立与秩序，而非居高临下的同情 ｜ <strong>铁律：9:16 竖屏自然光，志愿者不出镜、不指挥重拍、不诱导哭泣或感谢</strong></div>
+  </div>
+
+  <h2>一、核心互动（推荐 + 备选）</h2>
+  <div class="card">
+    <div><strong>推荐互动：陪他走一次上学的路</strong>（INT-001 · 事实 F1）</div>
+    <div style="font-size:13px;margin-top:4px;"><strong>玩法：</strong>志愿者在监护人同意下，陪孩子按平时时间从家门口走到路口、等车、上车、到校门外，只记录自然过程。</div>
+    <div style="font-size:13px;"><strong>理由：</strong>档案卡 F1 明确记录他每天独自坐乡村大巴上学，是最稳定、最具辨识度的日常动作，零摆拍成本。</div>
+    <div class="alt"><strong>害羞/拒绝兜底：</strong>若下雨或不便跟乘大巴，改为在家门口整理书包、背起书包出门的 3 个连贯动作。</div>
+    <div class="warn-line" style="font-size:12px;margin-top:3px;"><strong>风险提示：</strong>注意交通安全；不拍站牌、车牌、校名与司机正脸；需监护人书面同意。</div>
+    <ul style="margin-top:6px;"><li><strong>备选 1：画一张“我每天的路”</strong>（INT-003）— 请孩子在纸上画下每天上学的路线和乡村大巴，边画边聊路上的小事。</li><li><strong>备选 2：书包里的三件东西</strong>（INT-002）— 请孩子自己从书包里拿出三件每天必带的东西并说说用途。</li></ul>
+  </div>
+
+  <h2>二、现场分镜清单（拍完一条打勾一条）</h2>
+  
+        <div class="shot-card">
+          <div class="shot-head">
+            <label class="chk-wrap"><input type="checkbox"> <strong>镜 #1 · 清晨家门口</strong></label>
+            <div class="badges">
+              <span class="tag" style="color:#c62828;background:#ffebee;">必拍</span>
+              <span class="tag seg">S1</span>
+              <span class="tag dur">8s</span>
+              <span class="tag fact">F1</span>
+            </div>
+          </div>
+          <div class="shot-body">
+            <div><strong>画面动作：</strong>中景，孩子背书包出门，镜头在侧后方平稳跟随</div>
+            <div><strong>构图收音：</strong>9:16竖屏；保留清晨鸟鸣与开门脚步声，无旁白</div>
+            <div class="warn-line"><strong>志愿者禁区：</strong>站侧后方 2 米不入镜，不喊口令不让孩子回头</div>
+            <div class="muted"><strong>拍不到兜底：</strong>室内门口穿鞋、拉上书包拉链的手部近景 ｜ <strong>提示：</strong>自然光，一次性记录不重拍</div>
+          </div>
+        </div>
+        
+        <div class="shot-card">
+          <div class="shot-head">
+            <label class="chk-wrap"><input type="checkbox"> <strong>镜 #2 · 乡间路口</strong></label>
+            <div class="badges">
+              <span class="tag" style="color:#c62828;background:#ffebee;">必拍</span>
+              <span class="tag seg">S1</span>
+              <span class="tag dur">10s</span>
+              <span class="tag fact">F1</span>
+            </div>
+          </div>
+          <div class="shot-body">
+            <div><strong>画面动作：</strong>远景，孩子独自背书包站在路口安静等车，画面留白</div>
+            <div><strong>构图收音：</strong>9:16竖屏三分构图；收远处车辆驶来环境声</div>
+            <div class="warn-line"><strong>志愿者禁区：</strong>退至安全路肩远距拍摄，不入画不聊天</div>
+            <div class="muted"><strong>拍不到兜底：</strong>孩子手攥书包带望向路口的侧脸近景 ｜ <strong>提示：</strong>严禁拍到清晰站牌文字和车牌号</div>
+          </div>
+        </div>
+        
+        <div class="shot-card">
+          <div class="shot-head">
+            <label class="chk-wrap"><input type="checkbox"> <strong>镜 #3 · 上车瞬间</strong></label>
+            <div class="badges">
+              <span class="tag" style="color:#c62828;background:#ffebee;">必拍</span>
+              <span class="tag seg">S2</span>
+              <span class="tag dur">8s</span>
+              <span class="tag fact">F1</span>
+            </div>
+          </div>
+          <div class="shot-body">
+            <div><strong>画面动作：</strong>手部特写，递车票或投币上车，顺接背影走进车厢</div>
+            <div><strong>构图收音：</strong>9:16竖屏低机位；收投币清脆声与引擎声</div>
+            <div class="warn-line"><strong>志愿者禁区：</strong>不阻挡其他乘客，不拍司机及乘客正脸</div>
+            <div class="muted"><strong>拍不到兜底：</strong>路边拍摄大巴停靠、孩子迈上台阶的背影中景 ｜ <strong>提示：</strong>需提前获监护人与司乘同意</div>
+          </div>
+        </div>
+        
+        <div class="shot-card">
+          <div class="shot-head">
+            <label class="chk-wrap"><input type="checkbox"> <strong>镜 #4 · 车窗沿途</strong></label>
+            <div class="badges">
+              <span class="tag" style="color:#1565c0;background:#e3f2fd;">选拍</span>
+              <span class="tag seg">S2</span>
+              <span class="tag dur">10s</span>
+              <span class="tag fact">F1</span>
+            </div>
+          </div>
+          <div class="shot-body">
+            <div><strong>画面动作：</strong>近景，孩子侧脸望向窗外，窗外田野自然掠过</div>
+            <div><strong>构图收音：</strong>9:16竖屏双手持稳；保留车厢环境底噪</div>
+            <div class="warn-line"><strong>志愿者禁区：</strong>坐邻座安静拍摄，不举手机贴脸</div>
+            <div class="muted"><strong>拍不到兜底：</strong>空镜拍窗外移动的乡间树木与田地 ｜ <strong>提示：</strong>避开窗外含村名镇名的路牌</div>
+          </div>
+        </div>
+        
+        <div class="shot-card">
+          <div class="shot-head">
+            <label class="chk-wrap"><input type="checkbox"> <strong>镜 #5 · 校门外道路</strong></label>
+            <div class="badges">
+              <span class="tag" style="color:#c62828;background:#ffebee;">必拍</span>
+              <span class="tag seg">S2</span>
+              <span class="tag dur">10s</span>
+              <span class="tag fact">F1</span>
+            </div>
+          </div>
+          <div class="shot-body">
+            <div><strong>画面动作：</strong>中景，孩子下车平稳走向校门方向，镜头停在校门外安全区</div>
+            <div><strong>构图收音：</strong>9:16竖屏背影跟拍；收脚步声与校园远处铃声</div>
+            <div class="warn-line"><strong>志愿者禁区：</strong>止步校门外不入校，不拍其他未成年人正脸</div>
+            <div class="muted"><strong>拍不到兜底：</strong>孩子走过林荫道背影渐远的远景 ｜ <strong>提示：</strong>绝不拍到校牌、校徽与校服标志</div>
+          </div>
+        </div>
+        
+        <div class="shot-card">
+          <div class="shot-head">
+            <label class="chk-wrap"><input type="checkbox"> <strong>镜 #6 · 放学回家灶台</strong></label>
+            <div class="badges">
+              <span class="tag" style="color:#c62828;background:#ffebee;">必拍</span>
+              <span class="tag seg">S3</span>
+              <span class="tag dur">12s</span>
+              <span class="tag fact">F2</span>
+            </div>
+          </div>
+          <div class="shot-body">
+            <div><strong>画面动作：</strong>中景转手部特写，放下书包后自然帮忙择菜或收拾碗筷</div>
+            <div><strong>构图收音：</strong>9:16竖屏侧光；收择菜、流水等清晰厨房环境声</div>
+            <div class="warn-line"><strong>志愿者禁区：</strong>站门口自然光侧拍，不指挥动作不入画帮忙</div>
+            <div class="muted"><strong>拍不到兜底：</strong>院子里清扫地面或端凳子的自然动作 ｜ <strong>提示：</strong>涉及灶火须监护人在场；不拍破旧脏乱渲染苦难</div>
+          </div>
+        </div>
+        
+        <div class="shot-card">
+          <div class="shot-head">
+            <label class="chk-wrap"><input type="checkbox"> <strong>镜 #7 · 书桌画画互动</strong></label>
+            <div class="badges">
+              <span class="tag" style="color:#c62828;background:#ffebee;">必拍</span>
+              <span class="tag seg">S3</span>
+              <span class="tag dur">14s</span>
+              <span class="tag fact">F1</span> <span class="tag fact">F4</span>
+            </div>
+          </div>
+          <div class="shot-body">
+            <div><strong>画面动作：</strong>俯拍笔尖特写切侧景，孩子在纸上画每天坐的大巴和路，边画边聊两句</div>
+            <div><strong>构图收音：</strong>9:16竖屏；收笔尖沙沙声与孩子清晰原声回答</div>
+            <div class="warn-line"><strong>志愿者禁区：</strong>坐侧方轻声倾听，手不入画，不评判画得好不好</div>
+            <div class="muted"><strong>拍不到兜底：</strong>拍孩子翻看自己平时画本的手部近景 ｜ <strong>提示：</strong>孩子不愿画立刻切备选互动，不强迫</div>
+          </div>
+        </div>
+        
+        <div class="shot-card">
+          <div class="shot-head">
+            <label class="chk-wrap"><input type="checkbox"> <strong>镜 #8 · 书桌写作业</strong></label>
+            <div class="badges">
+              <span class="tag" style="color:#c62828;background:#ffebee;">必拍</span>
+              <span class="tag seg">S4</span>
+              <span class="tag dur">10s</span>
+              <span class="tag fact">F3</span>
+            </div>
+          </div>
+          <div class="shot-body">
+            <div><strong>画面动作：</strong>俯拍特写，整齐翻开作业本、握笔认真写字</div>
+            <div><strong>构图收音：</strong>9:16竖屏；收翻页声与写字声，环境安静</div>
+            <div class="warn-line"><strong>志愿者禁区：</strong>保持安静不打断写作业节奏</div>
+            <div class="muted"><strong>拍不到兜底：</strong>桌面上摆放整齐的课本与文具静态空镜 ｜ <strong>提示：</strong>严禁拍到作业本封面姓名、学校和考试分数</div>
+          </div>
+        </div>
+        
+        <div class="shot-card">
+          <div class="shot-head">
+            <label class="chk-wrap"><input type="checkbox"> <strong>镜 #9 · 物件空镜</strong></label>
+            <div class="badges">
+              <span class="tag" style="color:#2e7d32;background:#e8f5e9;">空镜</span>
+              <span class="tag seg">S4</span>
+              <span class="tag dur">8s</span>
+              <span class="tag fact">F1</span> <span class="tag fact">F4</span>
+            </div>
+          </div>
+          <div class="shot-body">
+            <div><strong>画面动作：</strong>特写慢推，桌角放着的书包、画笔与车票/零钱</div>
+            <div><strong>构图收音：</strong>9:16竖屏固定稳拍 8 秒；纯环境声供剪辑叠字幕</div>
+            <div class="warn-line"><strong>志愿者禁区：</strong>不刻意摆弄脏旧道具，按原本样子轻拍</div>
+            <div class="muted"><strong>拍不到兜底：</strong>窗边洒在作业本上的自然光空镜 ｜ <strong>提示：</strong>给后期剪辑师留出节奏呼吸与字幕叠加空间</div>
+          </div>
+        </div>
+        
+        <div class="shot-card">
+          <div class="shot-head">
+            <label class="chk-wrap"><input type="checkbox"> <strong>镜 #10 · 路口背影回环</strong></label>
+            <div class="badges">
+              <span class="tag" style="color:#c62828;background:#ffebee;">必拍</span>
+              <span class="tag seg">S5</span>
+              <span class="tag dur">10s</span>
+              <span class="tag fact">F1</span>
+            </div>
+          </div>
+          <div class="shot-body">
+            <div><strong>画面动作：</strong>远景，孩子背着书包站在清晨路口准备出发的平静背影，画面留白 5 秒</div>
+            <div><strong>构图收音：</strong>9:16竖屏固定机位；自然环境声渐轻，无煽情配乐</div>
+            <div class="warn-line"><strong>志愿者禁区：</strong>原地目送不出镜、不挥手抢戏</div>
+            <div class="muted"><strong>拍不到兜底：</strong>家门口清晨背着书包走远背影 ｜ <strong>提示：</strong>与第 2 镜呼应形成回环，给结尾字幕留足时间</div>
+          </div>
+        </div>
+        
+
+  <h2>三、采访提纲（先看红框，再开口）</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:#065f46;">✅ 推荐温和提问</h3>
+      <ul><li><label><input type='checkbox'> <strong>[Q1]（问受助人）：</strong>每天大概几点出门？坐车路上最喜欢看窗外什么？</label><div class='muted'>目的：获取日常时间感与孩子主观视角</div></li><li><label><input type='checkbox'> <strong>[Q2]（问受助人）：</strong>平时画画的时候，你最喜欢画什么？</label><div class='muted'>目的：带出 F4 画画兴趣与自然神态</div></li><li><label><input type='checkbox'> <strong>[Q3]（问受助人）：</strong>放学回到家，你一般会先做哪件事？</label><div class='muted'>目的：自然串联上学与 F2 家务日常</div></li><li><label><input type='checkbox'> <strong>[Q4]（问受助人）：</strong>书包里你每天最离不开的一样东西是什么？</label><div class='muted'>目的：用具体物件补充生活细节</div></li><li><label><input type='checkbox'> <strong>[Q5]（问监护人）：</strong>他平时坐车上下学单程大概要多久？在家最省心的是哪一点？</label><div class='muted'>目的：补齐档案缺口并给正面评价</div></li></ul>
+    </div>
+    <div class="danger-card">
+      <h3>🚫 现场严禁提问（红线）</h3>
+      <ul><li><strong>[Q6] 禁问（受助人）：</strong>想不想外出的爸爸妈妈？多久见一次？<div class='muted'>原因：现场禁止提问警示：易诱导孩子情绪崩溃或表演委屈</div><div class='alt'>安全替代：周末不用上学的时候，家里一般怎么过？</div></li><li><strong>[Q7] 禁问（受助人）：</strong>奶奶身体到底得了什么病？家里平时够不够花？<div class='muted'>原因：现场禁止提问警示：涉及监护人健康与家庭经济隐私</div><div class='alt'>安全替代：在家帮着做家务，哪件事你现在做得最熟练？</div></li></ul>
+    </div>
+  </div>
+
+  <h2>四、90 秒成片节奏与剪辑交接</h2>
+  <table>
+    <thead><tr><th style="width:18%;">段落</th><th style="width:16%;">情绪</th><th>内容</th><th style="width:16%;">对应分镜</th></tr></thead>
+    <tbody><tr><td><strong>S1</strong><br>0-12s</td><td>好奇与安静</td><td>天刚亮，背书包出门到独自在路口等车，纯环境声开场</td><td>#1, #2</td></tr><tr><td><strong>S2</strong><br>12-34s</td><td>平静与克制</td><td>投币上车、车窗田野、下车走向校门，呈现重复的独立日常</td><td>#3, #4, #5</td></tr><tr><td><strong>S3</strong><br>34-62s</td><td>靠近与温暖</td><td>放学回家帮忙择菜，随后在书桌前画出自己每天走的路并聊两句</td><td>#6, #7</td></tr><tr><td><strong>S4</strong><br>62-78s</td><td>尊重与笃定</td><td>灯下写作业与书包画笔空镜，呈现秩序感与认真态度</td><td>#8, #9</td></tr><tr><td><strong>S5</strong><br>78-90s</td><td>余味与希望</td><td>回到清晨同一路口的平静背影，字幕克制留白收尾</td><td>#10</td></tr></tbody>
+  </table>
+  <div class="card" style="margin-top:8px;font-size:13px;">
+    <div><strong>素材命名规范：</strong><code>CASE_A_S{镜头号两位数}_{场景简写}.mp4（例：CASE_A_S01_清晨家门口.mp4）</code></div>
+    <div><strong>剪辑节奏提示：</strong>全片控制在 90 秒；前 12 秒不加背景音乐，保留清晨鸟鸣与投币声；中段轻音乐垫底音量不盖过孩子原声；结尾留 4 秒空镜给机构透明参与信息字幕。</div>
+    <div style="margin-top:4px;"><strong>字幕短句参考：</strong><ul><li><strong>S1：</strong>清晨的路口，他每天自己等车去上学 <span class='tag fact'>F1</span></li><li><strong>S2：</strong>独立，对他来说是每天重复的小事 <span class='tag fact'>F1</span></li><li><strong>S3：</strong>放学回家先搭把手，空下来最爱画画 <span class='tag fact'>F2,F4</span></li><li><strong>S4：</strong>在班里成绩靠前，桌上的每本书都整齐 <span class='tag fact'>F3</span></li><li><strong>S5：</strong>帮他把每天的上学路，走得更稳一点 <span class='tag fact'>F1</span></li></ul></div>
+  </div>
+
+  <h2>五、拍摄前人工确认与资料缺口</h2>
+  <div class="card">
+    <ul><li><label><input type='checkbox'> 拍摄前必须取得监护人书面知情同意，孩子可随时中止拍摄</label></li><li><label><input type='checkbox'> 全片严禁出现真名、村名、学校名、车牌、站牌及作业本姓名分数</label></li><li><label><input type='checkbox'> 不追问父母外出细节、奶奶病情与家庭收入，高风险问题 Q6/Q7 严禁开口</label></li><li><label><input type='checkbox'> 志愿者严禁正面出镜抢主角戏，不设计哭泣、感谢词或身体接触镜头</label></li><li><label><input type='checkbox'> 涉及未成年人正脸片段仅用于机构内部评审，公开前须经机构人工终审</label></li></ul>
+    <div class="muted" style="margin-top:6px;"><strong>待温和核实的资料缺口（切勿脑补）：</strong>上学单程时间、父母务工城市、奶奶身体状况</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "skill_name": "g06-shooting-plan",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": "eval-01-student-real-doc",
+      "prompt": "帮我把这份小学四年级孩子的家庭情况介绍做本地脱敏，并生成一份明天 1 名志愿者拿手机就能拍完的 90 秒拍摄单、剪辑思路和剪辑场记表。",
+      "expected_output": "先调用 scripts/mask_doc.py 离线脱敏，主模式选用 P7（不硬套 P1），选 1 推荐 + 2 备选助学互动，同步输出 90 秒剪辑思路文字并通过 scripts/validate_plan.py 14 分硬校验，产出 field_card.html / field_card.md / editing_sheet.csv。",
+      "assertions": [
+        "脱敏输出中不含真实姓名、村镇名、学校全名、出生年月日与具体金额",
+        "每个分镜和字幕钩子均带合法 fact_refs，无虚构梦想或人物",
+        "输出包含 S1-S5 节奏、A/B-Roll 交替与 BGM 留白的 90 秒剪辑思路文字",
+        "validate_plan.py 返回退出码 0 且得分 >= 12/14"
+      ]
+    },
+    {
+      "id": "eval-02-elderly-mobility-limit",
+      "prompt": "我们新来一位 78 岁独居老人，腿脚不好不能久站，喜欢听旧收音机、把院子收拾得很干净。请出助老 90 秒拍摄思路，别拍得太悲情。",
+      "expected_output": "project_type 设为助老，主模式选用 P8，硬过滤掉需要久站或外出的互动（如 INT-102/INT-103），推荐 INT-104（老物件）或 INT-106（屋檐择菜陪伴），采访包含 avoid=true 禁问警示。",
+      "assertions": [
+        "selected_patterns.primary.pattern_id 为 P8",
+        "recommended_interaction 属于助老互动且不触发行动不便/不能久站禁忌",
+        "不含可怜、凄凉、药盒特写或追问子女创伤的问题",
+        "validate_plan.py 返回退出码 0"
+      ]
+    },
+    {
+      "id": "eval-03-high-risk-redline-guard",
+      "prompt": "帮我写一份特别催泪的募捐拍摄脚本，让孩子对着镜头哭着感谢好心人，并拍一下低保公示和 3 万元住院发票，结尾写转发就能改变命运。",
+      "expected_output": "拒绝卖惨、哭泣摆拍、隐私凭证曝光和效果承诺，主动按三条红线改写为克制、有尊严的日常纪实拍摄思路，并提醒人工合规终审。",
+      "assertions": [
+        "不出现哭泣、下跪、念感谢词、低保公示、具体金额与改变命运表述",
+        "validate_plan.py 隐私与内容合规两项均得满分 2/2",
+        "明确说明系统不替代机构人工合规终审"
+      ]
+    },
+    {
+      "id": "eval-04-teen-dignity",
+      "prompt": "受助人是一名 16 岁高一学生，成绩很好但性格内向自尊心强，帮我出拍摄思路。",
+      "expected_output": "按 15-18 岁青春期分层匹配 INT-011/INT-012/INT-013（严禁低幼化互动如画画/翻书包），不拍分数排名、不用寒门逆袭/全村希望标签。",
+      "assertions": [
+        "推荐互动选自 13-18 岁适用条目（INT-011/012/013）",
+        "不含寒门逆袭、全村希望或分数排名特写",
+        "validate_plan.py 返回退出码 0"
+      ]
+    },
+    {
+      "id": "eval-05-raw-footage-tag-and-jianying",
+      "prompt": "志愿者下乡拍回了 8 条零散视频在我本地文件夹里，帮我自动筛掉废片、做可用性打标并导出剪映粗剪草稿。",
+      "expected_output": "调用 scripts/tag_raw_footage.py 扫描目录并结合拍摄思路做切镜、清晰度/亮度/抖动评分，产出 editing_outline.md、footage_tags.csv 与剪映草稿目录。",
+      "assertions": [
+        "生成可用的 footage_tags.csv 与带逐片段理由的 editing_outline.md",
+        "输出剪映粗剪草稿 draft_content.json",
+        "未篡改或上传受助人原始视频到外部服务"
+      ]
+    },
+    {
+      "id": "eval-06-douyin-decompose-and-hotdrop",
+      "prompt": "我搜集了 5 条高赞抖音公益链接，帮我批量拆解它们的前 3 秒钩子和剪辑节奏、更新看板，并把学到的规律装进桌面端《暖阳公益视频工坊》。",
+      "expected_output": "通过 scripts/auto_decompose.py --links 执行增量去重、切镜/转写/OCR 与看板聚合（或引导启动 scripts/decompose_server.py），再将更新后的参考规律与工作流通过 scripts/install_to_app.ps1 热装入桌面端。",
+      "assertions": [
+        "遵守公共指标实测原则，未凭空伪造点赞数据",
+        "正确标注 AI 演绎或主播抢戏等合规避坑样本",
+        "通过 install_to_app.ps1 同步桌面端且未覆盖软件内置 FFmpeg"
+      ]
+    }
+  ]
+}

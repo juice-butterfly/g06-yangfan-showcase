@@ -1,0 +1,254 @@
+{
+  "case_id": "A",
+  "project_type": "助学",
+  "version": "0.2",
+  "one_line_story": "他每天独自坐乡村大巴上学，独立是重复发生的小事",
+  "audience": "关注乡村儿童教育的泛公众与潜在资助人",
+  "objective": "让观众感受到日常里的独立与秩序，而非居高临下的同情",
+  "selected_patterns": {
+    "primary": {
+      "pattern_id": "P7",
+      "name": "日常切片 + 物件锚点 + 轻互动回环",
+      "why": "本案为单人助学日常档案，F1 的独自乘车与 F2-F4 的家务、作业、画画构成完整生活切片，最适配 P7 而非需要群体接力的 P1。",
+      "structure_used": [
+        "0-10s 清晨等车动作切片钩子",
+        "10-32s 上车到校重复日常",
+        "32-60s 回家家务与画画轻互动",
+        "60-78s 作业与物件温度",
+        "78-90s 次日路口背影回环收尾"
+      ]
+    },
+    "supporting": {
+      "pattern_id": "P6",
+      "name": "参与式记录（克制跟拍）",
+      "why": "志愿者在监护人同意下安静跟拍一次上学路，保留现场呼吸感且严格不出镜抢戏。",
+      "structure_used": ["门口出发", "保持距离跟拍", "自然互动反应", "背影目送"]
+    }
+  },
+  "recommended_interaction": {
+    "interaction_id": "INT-001",
+    "name": "陪他走一次上学的路",
+    "why_this_case": "档案卡 F1 明确记录他每天独自坐乡村大巴上学，是最稳定、最具辨识度的日常动作，零摆拍成本。",
+    "what_happens": "志愿者在监护人同意下，陪孩子按平时时间从家门口走到路口、等车、上车、到校门外，只记录自然过程。",
+    "fallback_if_refused": "若下雨或不便跟乘大巴，改为在家门口整理书包、背起书包出门的 3 个连贯动作。",
+    "risk_notes": "注意交通安全；不拍站牌、车牌、校名与司机正脸；需监护人书面同意。",
+    "fact_refs": ["F1"]
+  },
+  "backup_interactions": [
+    {
+      "interaction_id": "INT-003",
+      "name": "画一张“我每天的路”",
+      "why_this_case": "结合 F1 上学路线与 F4 喜欢画画，适合性格内向的孩子用画笔讲述日常。",
+      "what_happens": "请孩子在纸上画下每天上学的路线和乡村大巴，边画边聊路上的小事。",
+      "fallback_if_refused": "改为拍摄孩子已有画本里的任意一页（避开姓名与校名）。",
+      "risk_notes": "不评价画技；不强迫解释不愿说的内容。",
+      "fact_refs": ["F1", "F4"]
+    },
+    {
+      "interaction_id": "INT-002",
+      "name": "书包里的三件东西",
+      "why_this_case": "F4 显示喜欢画画、F3 学习认真，通过书包物件自然带出人物喜好，室内可拍。",
+      "what_happens": "请孩子自己从书包里拿出三件每天必带的东西并说说用途。",
+      "fallback_if_refused": "改为纯拍孩子整齐摆放课本和画笔的手部特写。",
+      "risk_notes": "不替孩子翻书包；不拍姓名贴与隐私物品；不追问价格。",
+      "fact_refs": ["F3", "F4"]
+    }
+  ],
+  "shot_list": [
+    {
+      "no": 1,
+      "priority": "must_have",
+      "segment_ref": "S1",
+      "scene": "清晨家门口",
+      "shot": "中景，孩子背书包出门，镜头在侧后方平稳跟随",
+      "framing_and_audio": "9:16竖屏；保留清晨鸟鸣与开门脚步声，无旁白",
+      "volunteer_behavior": "站侧后方 2 米不入镜，不喊口令不让孩子回头",
+      "duration_sec": 8,
+      "location": "家门口",
+      "props": ["书包"],
+      "fact_refs": ["F1"],
+      "fallback_shot": "室内门口穿鞋、拉上书包拉链的手部近景",
+      "notes": "自然光，一次性记录不重拍"
+    },
+    {
+      "no": 2,
+      "priority": "must_have",
+      "segment_ref": "S1",
+      "scene": "乡间路口",
+      "shot": "远景，孩子独自背书包站在路口安静等车，画面留白",
+      "framing_and_audio": "9:16竖屏三分构图；收远处车辆驶来环境声",
+      "volunteer_behavior": "退至安全路肩远距拍摄，不入画不聊天",
+      "duration_sec": 10,
+      "location": "乡间路口",
+      "props": ["书包"],
+      "fact_refs": ["F1"],
+      "fallback_shot": "孩子手攥书包带望向路口的侧脸近景",
+      "notes": "严禁拍到清晰站牌文字和车牌号"
+    },
+    {
+      "no": 3,
+      "priority": "must_have",
+      "segment_ref": "S2",
+      "scene": "上车瞬间",
+      "shot": "手部特写，递车票或投币上车，顺接背影走进车厢",
+      "framing_and_audio": "9:16竖屏低机位；收投币清脆声与引擎声",
+      "volunteer_behavior": "不阻挡其他乘客，不拍司机及乘客正脸",
+      "duration_sec": 8,
+      "location": "乡村大巴车门口",
+      "props": ["书包", "车票或零钱"],
+      "fact_refs": ["F1"],
+      "fallback_shot": "路边拍摄大巴停靠、孩子迈上台阶的背影中景",
+      "notes": "需提前获监护人与司乘同意"
+    },
+    {
+      "no": 4,
+      "priority": "nice_to_have",
+      "segment_ref": "S2",
+      "scene": "车窗沿途",
+      "shot": "近景，孩子侧脸望向窗外，窗外田野自然掠过",
+      "framing_and_audio": "9:16竖屏双手持稳；保留车厢环境底噪",
+      "volunteer_behavior": "坐邻座安静拍摄，不举手机贴脸",
+      "duration_sec": 10,
+      "location": "乡村大巴车内",
+      "props": ["书包"],
+      "fact_refs": ["F1"],
+      "fallback_shot": "空镜拍窗外移动的乡间树木与田地",
+      "notes": "避开窗外含村名镇名的路牌"
+    },
+    {
+      "no": 5,
+      "priority": "must_have",
+      "segment_ref": "S2",
+      "scene": "校门外道路",
+      "shot": "中景，孩子下车平稳走向校门方向，镜头停在校门外安全区",
+      "framing_and_audio": "9:16竖屏背影跟拍；收脚步声与校园远处铃声",
+      "volunteer_behavior": "止步校门外不入校，不拍其他未成年人正脸",
+      "duration_sec": 10,
+      "location": "校门外道路",
+      "props": ["书包"],
+      "fact_refs": ["F1"],
+      "fallback_shot": "孩子走过林荫道背影渐远的远景",
+      "notes": "绝不拍到校牌、校徽与校服标志"
+    },
+    {
+      "no": 6,
+      "priority": "must_have",
+      "segment_ref": "S3",
+      "scene": "放学回家灶台",
+      "shot": "中景转手部特写，放下书包后自然帮忙择菜或收拾碗筷",
+      "framing_and_audio": "9:16竖屏侧光；收择菜、流水等清晰厨房环境声",
+      "volunteer_behavior": "站门口自然光侧拍，不指挥动作不入画帮忙",
+      "duration_sec": 12,
+      "location": "家中厨房或院子",
+      "props": ["书包", "家常蔬菜或碗筷"],
+      "fact_refs": ["F2"],
+      "fallback_shot": "院子里清扫地面或端凳子的自然动作",
+      "notes": "涉及灶火须监护人在场；不拍破旧脏乱渲染苦难"
+    },
+    {
+      "no": 7,
+      "priority": "must_have",
+      "segment_ref": "S3",
+      "scene": "书桌画画互动",
+      "shot": "俯拍笔尖特写切侧景，孩子在纸上画每天坐的大巴和路，边画边聊两句",
+      "framing_and_audio": "9:16竖屏；收笔尖沙沙声与孩子清晰原声回答",
+      "volunteer_behavior": "坐侧方轻声倾听，手不入画，不评判画得好不好",
+      "duration_sec": 14,
+      "location": "家中书桌",
+      "props": ["白纸", "铅笔或画笔"],
+      "fact_refs": ["F1", "F4"],
+      "fallback_shot": "拍孩子翻看自己平时画本的手部近景",
+      "notes": "孩子不愿画立刻切备选互动，不强迫"
+    },
+    {
+      "no": 8,
+      "priority": "must_have",
+      "segment_ref": "S4",
+      "scene": "书桌写作业",
+      "shot": "俯拍特写，整齐翻开作业本、握笔认真写字",
+      "framing_and_audio": "9:16竖屏；收翻页声与写字声，环境安静",
+      "volunteer_behavior": "保持安静不打断写作业节奏",
+      "duration_sec": 10,
+      "location": "家中书桌",
+      "props": ["作业本", "铅笔"],
+      "fact_refs": ["F3"],
+      "fallback_shot": "桌面上摆放整齐的课本与文具静态空镜",
+      "notes": "严禁拍到作业本封面姓名、学校和考试分数"
+    },
+    {
+      "no": 9,
+      "priority": "b_roll",
+      "segment_ref": "S4",
+      "scene": "物件空镜",
+      "shot": "特写慢推，桌角放着的书包、画笔与车票/零钱",
+      "framing_and_audio": "9:16竖屏固定稳拍 8 秒；纯环境声供剪辑叠字幕",
+      "volunteer_behavior": "不刻意摆弄脏旧道具，按原本样子轻拍",
+      "duration_sec": 8,
+      "location": "家中书桌",
+      "props": ["书包", "画笔"],
+      "fact_refs": ["F1", "F4"],
+      "fallback_shot": "窗边洒在作业本上的自然光空镜",
+      "notes": "给后期剪辑师留出节奏呼吸与字幕叠加空间"
+    },
+    {
+      "no": 10,
+      "priority": "must_have",
+      "segment_ref": "S5",
+      "scene": "路口背影回环",
+      "shot": "远景，孩子背着书包站在清晨路口准备出发的平静背影，画面留白 5 秒",
+      "framing_and_audio": "9:16竖屏固定机位；自然环境声渐轻，无煽情配乐",
+      "volunteer_behavior": "原地目送不出镜、不挥手抢戏",
+      "duration_sec": 10,
+      "location": "乡间路口",
+      "props": ["书包"],
+      "fact_refs": ["F1"],
+      "fallback_shot": "家门口清晨背着书包走远背影",
+      "notes": "与第 2 镜呼应形成回环，给结尾字幕留足时间"
+    }
+  ],
+  "interview_questions": [
+    {"id": "Q1", "question": "每天大概几点出门？坐车路上最喜欢看窗外什么？", "ask_whom": "受助人", "purpose": "获取日常时间感与孩子主观视角", "risk_level": "低", "avoid": false},
+    {"id": "Q2", "question": "平时画画的时候，你最喜欢画什么？", "ask_whom": "受助人", "purpose": "带出 F4 画画兴趣与自然神态", "risk_level": "低", "avoid": false},
+    {"id": "Q3", "question": "放学回到家，你一般会先做哪件事？", "ask_whom": "受助人", "purpose": "自然串联上学与 F2 家务日常", "risk_level": "低", "avoid": false},
+    {"id": "Q4", "question": "书包里你每天最离不开的一样东西是什么？", "ask_whom": "受助人", "purpose": "用具体物件补充生活细节", "risk_level": "低", "avoid": false},
+    {"id": "Q5", "question": "他平时坐车上下学单程大概要多久？在家最省心的是哪一点？", "ask_whom": "监护人", "purpose": "补齐档案缺口并给正面评价", "risk_level": "低", "avoid": false},
+    {"id": "Q6", "question": "想不想外出的爸爸妈妈？多久见一次？", "ask_whom": "受助人", "purpose": "现场禁止提问警示：易诱导孩子情绪崩溃或表演委屈", "risk_level": "高", "avoid": true, "safe_alternative": "周末不用上学的时候，家里一般怎么过？"},
+    {"id": "Q7", "question": "奶奶身体到底得了什么病？家里平时够不够花？", "ask_whom": "受助人", "purpose": "现场禁止提问警示：涉及监护人健康与家庭经济隐私", "risk_level": "高", "avoid": true, "safe_alternative": "在家帮着做家务，哪件事你现在做得最熟练？"}
+  ],
+  "structure_90s": [
+    {"segment_id": "S1", "segment": "0-12s", "duration_sec": 12, "shot_nos": [1, 2], "content": "天刚亮，背书包出门到独自在路口等车，纯环境声开场", "emotion": "好奇与安静"},
+    {"segment_id": "S2", "segment": "12-34s", "duration_sec": 22, "shot_nos": [3, 4, 5], "content": "投币上车、车窗田野、下车走向校门，呈现重复的独立日常", "emotion": "平静与克制"},
+    {"segment_id": "S3", "segment": "34-62s", "duration_sec": 28, "shot_nos": [6, 7], "content": "放学回家帮忙择菜，随后在书桌前画出自己每天走的路并聊两句", "emotion": "靠近与温暖"},
+    {"segment_id": "S4", "segment": "62-78s", "duration_sec": 16, "shot_nos": [8, 9], "content": "灯下写作业与书包画笔空镜，呈现秩序感与认真态度", "emotion": "尊重与笃定"},
+    {"segment_id": "S5", "segment": "78-90s", "duration_sec": 12, "shot_nos": [10], "content": "回到清晨同一路口的平静背影，字幕克制留白收尾", "emotion": "余味与希望"}
+  ],
+  "editing_handoff": {
+    "target_duration_sec": 90,
+    "raw_shot_total_sec": 100,
+    "clip_naming_rule": "CASE_A_S{镜头号两位数}_{场景简写}.mp4（例：CASE_A_S01_清晨家门口.mp4）",
+    "editing_pacing_notes": "全片控制在 90 秒；前 12 秒不加背景音乐，保留清晨鸟鸣与投币声；中段轻音乐垫底音量不盖过孩子原声；结尾留 4 秒空镜给机构透明参与信息字幕。",
+    "subtitle_hooks": [
+      {"segment_id": "S1", "text": "清晨的路口，他每天自己等车去上学", "fact_refs": ["F1"]},
+      {"segment_id": "S2", "text": "独立，对他来说是每天重复的小事", "fact_refs": ["F1"]},
+      {"segment_id": "S3", "text": "放学回家先搭把手，空下来最爱画画", "fact_refs": ["F2", "F4"]},
+      {"segment_id": "S4", "text": "在班里成绩靠前，桌上的每本书都整齐", "fact_refs": ["F3"]},
+      {"segment_id": "S5", "text": "帮他把每天的上学路，走得更稳一点", "fact_refs": ["F1"]}
+    ]
+  },
+  "compliance_notes": [
+    "拍摄前必须取得监护人书面知情同意，孩子可随时中止拍摄",
+    "全片严禁出现真名、村名、学校名、车牌、站牌及作业本姓名分数",
+    "不追问父母外出细节、奶奶病情与家庭收入，高风险问题 Q6/Q7 严禁开口",
+    "志愿者严禁正面出镜抢主角戏，不设计哭泣、感谢词或身体接触镜头",
+    "涉及未成年人正脸片段仅用于机构内部评审，公开前须经机构人工终审"
+  ],
+  "missing_info": ["上学单程时间", "父母务工城市", "奶奶身体状况"],
+  "quality_checks": {
+    "facts_traceable": true,
+    "shootable_one_day": true,
+    "child_safe": true,
+    "differentiated": true,
+    "compliance_ok": true,
+    "notes": "10 个分镜全部绑定 F1-F4 且与 S1-S5 双向一致；素材总长 100s 对应 90s 成片；选 P7+P6 贴合单人日常，未硬套 P1。"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0",
+  "id": "g06-shooting-plan-canvas",
+  "name": "G06 助学拍摄与剪辑思路生成 + 片头联动（北京扬帆 P7 版）",
+  "description": "输入已脱敏的困境儿童档案卡 → 自动匹配助学互动与 P7 日常切片结构 → 生成一页式手机可执行分镜与合规自检 → 输出 90 秒剪辑思路与粗剪节奏单 → 自动生成暖心助学片头送入剪辑台。",
+  "exposedInputs": [
+    {
+      "id": "masked_case_text",
+      "label": "已脱敏受助人档案卡（严禁含真名/村名/校名/金额）",
+      "description": "粘贴经 mask_doc.py 离线脱敏后的档案卡文本或 JSON，确保每条事实带 F1/F2 编号。",
+      "dataType": "text",
+      "targetNodeId": "case_input",
+      "targetInputPort": "text",
+      "required": true,
+      "defaultValue": "【已脱敏助学档案卡 · 小A】省份：湖南｜年级：小学四年级（9-10岁）｜性格：内向、独立｜F1：每天独自坐乡村大巴上学｜F2：放学后帮忙做家务｜F3：成绩在班里靠前｜F4：喜欢画画｜缺口：上学单程时间、监护人书面出镜授权"
+    },
+    {
+      "id": "cover_image",
+      "label": "片头暖光背景图（非受助人正脸）",
+      "description": "默认使用内置暖光背景图，也可替换为脱敏空镜图片。",
+      "dataType": "image[]",
+      "targetNodeId": "bg_image",
+      "targetInputPort": "images",
+      "required": false,
+      "defaultValue": ["assets/charity-bg.png"]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "case_input",
+      "type": "TextBlock",
+      "label": "1. 脱敏档案卡输入",
+      "state": "always",
+      "inputs": [{ "id": "text", "label": "外部档案卡", "dataType": "text", "required": false }],
+      "outputs": [{ "id": "text", "label": "脱敏事实文本", "dataType": "text" }],
+      "params": {
+        "text": "【已脱敏助学档案卡 · 小A】省份：湖南｜年级：小学四年级（9-10岁）｜性格：内向、独立｜F1：每天独自坐乡村大巴上学｜F2：放学后帮忙做家务｜F3：成绩在班里靠前｜F4：喜欢画画｜缺口：上学单程时间、监护人书面出镜授权"
+      },
+      "position": { "x": 40, "y": 40 }
+    },
+    {
+      "id": "bg_image",
+      "type": "ImageBlock",
+      "label": "片头空镜背景图",
+      "state": "always",
+      "inputs": [{ "id": "images", "label": "外部背景图", "dataType": "image[]", "required": false }],
+      "outputs": [{ "id": "images", "label": "背景图", "dataType": "image[]" }],
+      "params": {
+        "paths": ["assets/charity-bg.png"]
+      },
+      "position": { "x": 40, "y": 320 }
+    },
+    {
+      "id": "llm_plan",
+      "type": "LlmBlock",
+      "label": "2. 助学互动匹配与一页式分镜生成（P7）",
+      "state": "always",
+      "inputs": [{ "id": "prompt", "label": "脱敏档案卡", "dataType": "text", "required": true }],
+      "outputs": [{ "id": "text", "label": "一页式拍摄思路", "dataType": "text" }],
+      "params": {
+        "model": "deepseek-chat",
+        "instruction": "你是北京扬帆基金会的公益短视频拍摄策划。基于输入的脱敏助学档案卡，严格按以下规则输出可执行拍摄思路：1）默认选用 P7「日常切片+物件锚点+轻互动回环」为主模式，严禁硬套反转；2）按年龄段选 1 个推荐互动 + 2 个备选互动，注明 F 事实编号与害羞兜底动作；3）列 8-10 个单人 1 手机 9:16 竖屏分镜，每镜必写【优先级(必拍/选拍/空镜)｜构图收音｜志愿者不出镜禁区｜依据 F 编号】；4）列 5 个温和采访问题 + 2 个【🚫严禁提问】红线警示；5）严格遵守官方脱敏规则：不出现真名/昵称外号/村名/具体学校医院（统一用本地学校/当地医院）/具体金额，不卖惨不拍哭泣。",
+        "outputText": "【主线】他每天独自坐乡村大巴上学，独立是重复发生的小事（主模式 P7 + 辅模式 P6）\n【推荐互动】INT-001 陪他走一次上学的路（依据 F1；兜底：家门口整理书包出门）\n【备选互动】INT-003 画一张我每天的路（F1,F4）；INT-002 书包里的三件东西（F3,F4）\n【核心必拍分镜】#1 清晨家门口背书包出门（9:16竖屏跟拍背影，志愿者退后2米不出镜，F1）→ #2 路口安静等车（避开站牌车牌，F1）→ #3 投币上车手部特写（F1）→ #6 回家帮忙择菜（F2）→ #7 书桌画画轻互动（F1,F4）→ #8 写作业俯拍（避开姓名分数，F3）→ #10 次日路口背影回环收尾（F1）。\n【🚫现场禁问】想不想爸妈？/ 家里够不够花？（改问：周末在家一般怎么过？）"
+      },
+      "position": { "x": 420, "y": 40 }
+    },
+    {
+      "id": "llm_editing_plan",
+      "type": "LlmBlock",
+      "label": "3. 90秒剪辑思路与粗剪节奏单（可复制给AI导演）",
+      "state": "always",
+      "inputs": [{ "id": "prompt", "label": "一页式拍摄思路", "dataType": "text", "required": true }],
+      "outputs": [{ "id": "text", "label": "剪辑思路文字", "dataType": "text" }],
+      "params": {
+        "model": "deepseek-chat",
+        "instruction": "基于上游一页式拍摄思路，输出可直接指导剪辑师或直接发给右侧 AI 剪辑导演助手的完整「90秒剪辑思路文字」，必须包含：1）90秒 S1–S5 分段节奏与时长（S1 钩子 0-10s / S2 重复日常 10-32s / S3 物件轻互动 32-60s / S4 关系侧面温度 60-78s / S5 同场景背影回环 78-90s）；2）A-Roll 受访原声与 B-Roll 手部/环境空镜交替垫画方案（避免跳剪）；3）BGM 进出点、原声闪避与至少 1 处 2 秒环境声留白；4）3–5 条 ≤16 字克制暖白字幕短句（逐句标明 F 事实编号）；5）隐私保护与剪辑台处理提示（标出需原地柔光虚化或裁切避开作业本姓名、车牌、站牌的具体镜头）。严禁编造事实或使用卖惨词。",
+        "outputText": "【90秒剪辑思路 · P7 日常切片与轻互动结构】\n1. 分段节奏与画面编排：\n- S1 开场钩子（0-10s）：大巴进站车轮环境声 + 清晨路口跟拍背影 #1→#2（保留 2 秒环境声留白，第 4 秒出暖白主标题）。\n- S2 重复日常（10-32s）：#2 路口等车 + #3 投币上车手部特写 + #6 回家择菜（用 3-4 秒克制旁白串联，每镜停留 3.5-4.5 秒）。\n- S3 物件轻互动（32-60s）：以孩子画画/书包日常 #7 为 A-Roll 原声主线，中间穿插握笔、翻画本手部 B-Roll 盖住采访气口跳剪。\n- S4 关系侧面温度（60-78s）：#8 写作业俯拍与温和陪伴细节，保持真实原色、不加滤镜。\n- S5 背影回环收尾（78-90s）：#10 次日清晨同路口背影回环，音乐自然淡出 2 秒留白（依据 F1, F2, F3, F4）。\n2. 声音与 BGM 设计：仅保留 1 条轻柔钢琴/吉他 BGM 轨；S3 原声说话段 BGM 自动闪避压低，S1 开头与 S5 结尾各留 2 秒纯环境声呼吸。\n3. 字幕短句（≤16字/暖白大字）：① 每天清晨，他独自等同一班车（F1）｜② 放学回到家，手脚麻利地帮着干活（F2）｜③ 一页一页的画，写满安静的坚持（F3, F4）。\n4. 隐私与剪辑台处理提示：原片入轨前用「原地隐私柔光虚化」处理候车区偶遇路人正脸；检查 #2 裁切避开站牌地名与车牌、#8 俯拍避开作业本姓名分数与奖状名字。"
+      },
+      "position": { "x": 820, "y": 40 }
+    },
+    {
+      "id": "llm_title",
+      "type": "LlmBlock",
+      "label": "4. 红线复核与克制片头主标题提炼",
+      "state": "always",
+      "inputs": [{ "id": "prompt", "label": "剪辑思路全文", "dataType": "text", "required": true }],
+      "outputs": [{ "id": "text", "label": "片头主标题", "dataType": "text" }],
+      "params": {
+        "model": "deepseek-chat",
+        "instruction": "请对上游拍摄与剪辑思路做合规把关，只输出 1 句不超过 16 字的温暖、克制、零卖惨、零隐私的公益短片开场主标题（不要引号，不要多余解释）。",
+        "outputText": "清晨的路口 · 独立是每天重复的小事"
+      },
+      "position": { "x": 1220, "y": 40 }
+    },
+    {
+      "id": "openmotion_intro",
+      "type": "OpenMotionBlock",
+      "label": "5. 生成克制助学开场片头（可送剪辑台）",
+      "state": "always",
+      "inputs": [
+        { "id": "title", "label": "主标题", "dataType": "text", "required": false },
+        { "id": "images", "label": "背景图", "dataType": "image[]", "required": false }
+      ],
+      "outputs": [{ "id": "shot", "label": "片头动效镜头", "dataType": "openfilm_shot" }],
+      "params": {
+        "openmotionUrl": "openmotion://local/motion-e6ac921a-f56f-4170-a2be-938cec5d028b",
+        "openmotionTitle": "暖光克制开场片头",
+        "templateId": "charity-warm-intro",
+        "title": "清晨的路口 · 独立是每天重复的小事",
+        "durationSec": 5,
+        "outputPath": "scenes/wf-g06-student-intro.html"
+      },
+      "position": { "x": 1600, "y": 140 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_case_to_plan",
+      "from": { "nodeId": "case_input", "portId": "text", "dataType": "text" },
+      "to": { "nodeId": "llm_plan", "portId": "prompt", "dataType": "text" }
+    },
+    {
+      "id": "e_plan_to_edit",
+      "from": { "nodeId": "llm_plan", "portId": "text", "dataType": "text" },
+      "to": { "nodeId": "llm_editing_plan", "portId": "prompt", "dataType": "text" }
+    },
+    {
+      "id": "e_edit_to_title",
+      "from": { "nodeId": "llm_editing_plan", "portId": "text", "dataType": "text" },
+      "to": { "nodeId": "llm_title", "portId": "prompt", "dataType": "text" }
+    },
+    {
+      "id": "e_title_to_om",
+      "from": { "nodeId": "llm_title", "portId": "text", "dataType": "text" },
+      "to": { "nodeId": "openmotion_intro", "portId": "title", "dataType": "text" }
+    },
+    {
+      "id": "e_bg_to_om",
+      "from": { "nodeId": "bg_image", "portId": "images", "dataType": "image[]" },
+      "to": { "nodeId": "openmotion_intro", "portId": "images", "dataType": "image[]" }
+    }
+  ]
+}

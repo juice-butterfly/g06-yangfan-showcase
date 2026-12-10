@@ -1,0 +1,101 @@
+{
+  "video_id": "7710950866468531963",
+  "platform": "douyin",
+  "source_url": "https://www.douyin.com/video/7710950866468531963",
+  "author": "hucang",
+  "title": "攒了近半年的奖学金和生活费 为公益学堂的孩子换来近二百条裤子#分享你的爱心举动 #创作者中心 #创作灵感 #青少年志愿者在行动 #助学公益",
+  "duration_sec": 27.97,
+  "content_type": "青年个人微公益行动记录",
+  "authenticity": "真实实拍",
+  "project_type": "助学",
+  "audience": "大学生群体、年轻捐助人、泛公益受众",
+  "hook_0_3s": "标题「攒了近半年的奖学金和生活费，为公益学堂的孩子换来近二百条裤子」开场即抛强烈时间与物资数字对比（纯配乐，ASR为歌词）。",
+  "character_intro": "年轻学生志愿者以自身微小持续攒钱的真实代价，对照实实在在的近200条裤子物资清单，天然消除高高在上感。",
+  "interaction": "围绕衣物采购、打包、寄往公益学堂的全流程留痕呈现。",
+  "shot_language": "竖屏近景物证（快递单/衣物堆叠/画面花字“聚温情至一衣”）+ 温柔音乐，28秒短而扎实。",
+  "interview_style": "零口播自述，完全依靠具体数量词与采购真实凭证说话。",
+  "pacing": "6 段对白 / 28 秒，平均 4.66 秒/段；OCR 2 帧字幕｜实测 PySceneDetect 共 10 镜，平均单镜 2.8s（最短 0.73s / 最长 6.27s）",
+  "emotional_arc": "个人微付出（半年奖学金）→ 成果放大（近200条裤子）→ 温暖收束（聚温情至一衣）。",
+  "ending": "以温暖主题花字卡片收尾，余韵克制高级。",
+  "cta": "鼓励普通年轻人与青少年志愿者用点滴行动参与公益。",
+  "tags": [
+    "量化成果钩子",
+    "微公益透明",
+    "物证叙事",
+    "年轻态极简28s"
+  ],
+  "metrics": {
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "plays": null
+  },
+  "evidence": [
+    {
+      "start": 0.0,
+      "end": 4.16,
+      "text": "你手滑出的眼 却速不慢"
+    },
+    {
+      "start": 4.16,
+      "end": 8.52,
+      "text": "不懂花间一个人的狂欢"
+    },
+    {
+      "start": 8.52,
+      "end": 12.52,
+      "text": "我留不住终于你为其难"
+    },
+    {
+      "start": 12.52,
+      "end": 17.04,
+      "text": "从旋风也不让自己难看"
+    },
+    {
+      "start": 17.04,
+      "end": 21.36,
+      "text": "总找有人机会 别袖手狂欢"
+    },
+    {
+      "start": 21.36,
+      "end": 27.8,
+      "text": "从归动到 被回忆的人 说完爱"
+    }
+  ],
+  "keyframes": [
+    "analysis/7710950866468531963/frames/f_001.jpg",
+    "analysis/7710950866468531963/frames/f_004.jpg",
+    "analysis/7710950866468531963/frames/f_006.jpg"
+  ],
+  "transcript_path": "analysis\\7710950866468531963\\transcript.json",
+  "confidence": 0.9,
+  "notes": "自动生成草稿。content_type、authenticity、project_type、视觉维度和 CTA 需人工复核；指标未抓取。 已补充关键帧 OCR 字幕。",
+  "ocr_text": "一一沟夂学呼一坞發送\n聚温情至一衣 0 聽剄专 ／",
+  "ocr_hook": "一一沟夂学呼一坞發送",
+  "ocr_ending": "聚温情至一衣 0 聽剄专 ／",
+  "ocr_frames": [
+    {
+      "frame": "f_002.jpg",
+      "text": "一一沟夂学呼一坞發送"
+    },
+    {
+      "frame": "f_003.jpg",
+      "text": "聚温情至一衣 0 聽剄专 ／"
+    }
+  ],
+  "text_source": "asr+ocr",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "orientation": "竖屏 1080×1920",
+  "shot_count": 10,
+  "avg_shot_duration_sec": 2.8,
+  "min_shot_sec": 0.73,
+  "max_shot_sec": 6.27,
+  "g06_pattern_match": "P2/P5 具体行动成果可视化",
+  "hook_type": "强量化反差标题钩子",
+  "reusable_pattern_hint": "「付出周期 × 量化物资成果」透明锚点公式：用“近半年奖学金 → 近200条裤子”替代空泛的“献出爱心”，可信度与传播力翻倍。",
+  "yangfan_adaptation": "✅ 高价值可复用！北京扬帆月捐与高校志愿动员可直接套用「1杯奶茶/1个月积蓄 → 具体多少本课外书/多少套保暖包」的具象转化文案。",
+  "compliance_warning": "⚠️ 拍摄物资采购单或快递单据时，务必打码隐藏真实收件人手机号、村镇具体地址与学校全称。",
+  "editing_takeaways": "28秒极简结构完全靠标题文案与画面实拍物证支撑，配乐干净、无冗余解说，极适合抖音竖屏信息流完播。"
+}

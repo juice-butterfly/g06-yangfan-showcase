@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "g06.shooting-plan.contracts.v0.2",
+  "title": "G06 Public Welfare Shooting Plan Contracts v0.2",
+  "$defs": {
+    "case_card": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "project_type",
+        "display_name",
+        "province",
+        "grade",
+        "age_range",
+        "family_structure",
+        "hardship_types",
+        "daily_routine",
+        "strengths",
+        "emotional_anchors",
+        "facts",
+        "gaps",
+        "consent",
+        "data_note"
+      ],
+      "properties": {
+        "case_id": {"type": "string"},
+        "project_type": {"type": "string", "enum": ["助学", "助老"]},
+        "display_name": {"type": "string"},
+        "province": {"type": "string"},
+        "grade": {"type": "string", "description": "助学填年级，助老填不适用"},
+        "age_range": {"type": "string"},
+        "gender": {"type": "string", "enum": ["男", "女", "不披露"]},
+        "personality": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "性格或表达特征，未提及写[\"未提及\"]"
+        },
+        "physical_constraints": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "行动、体力、健康边界约束，无则空数组"
+        },
+        "family_structure": {"type": "array", "items": {"type": "string"}},
+        "hardship_types": {"type": "array", "items": {"type": "string"}},
+        "schooling_status": {"type": "string"},
+        "daily_routine": {"type": "array", "items": {"type": "string"}},
+        "strengths": {"type": "array", "items": {"type": "string"}},
+        "emotional_anchors": {"type": "array", "items": {"type": "string"}},
+        "support_received": {"type": "array", "items": {"type": "string"}},
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "text", "source", "sensitive"],
+            "properties": {
+              "id": {"type": "string"},
+              "text": {"type": "string"},
+              "source": {"type": "string"},
+              "sensitive": {"type": "boolean"}
+            }
+          }
+        },
+        "gaps": {"type": "array", "items": {"type": "string"}},
+        "sensitive_removed": {"type": "array", "items": {"type": "string"}},
+        "risk_phrases_removed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["original", "reason"],
+            "properties": {
+              "original": {"type": "string"},
+              "reason": {"type": "string"}
+            }
+          }
+        },
+        "fact_boundaries": {"type": "array", "items": {"type": "string"}},
+        "consent": {
+          "type": "object",
+          "required": ["guardian_consent", "media_use"],
+          "properties": {
+            "guardian_consent": {"type": "boolean"},
+            "media_use": {
+              "type": "string",
+              "enum": ["internal_only", "pending_confirmation", "public_with_consent"]
+            }
+          }
+        },
+        "data_note": {"type": "string"}
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "project_type",
+        "category",
+        "suitable_age",
+        "suitable_personality",
+        "scene",
+        "materials",
+        "duration_min",
+        "difficulty",
+        "what_happens",
+        "camera_tips",
+        "fallback_if_refused",
+        "emotional_goal",
+        "risk_notes",
+        "required_facts",
+        "forbidden_conditions"
+      ],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "project_type": {"type": "string", "enum": ["助学", "助老", "通用"]},
+        "category": {"type": "string"},
+        "suitable_age": {"type": "array", "items": {"type": "string"}},
+        "suitable_personality": {"type": "array", "items": {"type": "string"}},
+        "scene": {"type": "string"},
+        "materials": {"type": "array", "items": {"type": "string"}},
+        "duration_min": {"type": "number"},
+        "difficulty": {"type": "string", "enum": ["低", "中", "高"]},
+        "what_happens": {"type": "string"},
+        "camera_tips": {"type": "string"},
+        "fallback_if_refused": {"type": "string"},
+        "emotional_goal": {"type": "string"},
+        "risk_notes": {"type": "string"},
+        "required_facts": {"type": "array", "items": {"type": "string"}},
+        "forbidden_conditions": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "shooting_plan": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "project_type",
+        "version",
+        "one_line_story",
+        "audience",
+        "objective",
+        "selected_patterns",
+        "recommended_interaction",
+        "backup_interactions",
+        "shot_list",
+        "interview_questions",
+        "structure_90s",
+        "editing_handoff",
+        "compliance_notes",
+        "missing_info",
+        "quality_checks"
+      ],
+      "properties": {
+        "case_id": {"type": "string"},
+        "project_type": {"type": "string", "enum": ["助学", "助老"]},
+        "version": {"type": "string"},
+        "one_line_story": {"type": "string", "maxLength": 45},
+        "audience": {"type": "string"},
+        "objective": {"type": "string"},
+        "selected_patterns": {
+          "type": "object",
+          "required": ["primary"],
+          "properties": {
+            "primary": {"$ref": "#/$defs/pattern_ref"},
+            "supporting": {"$ref": "#/$defs/pattern_ref"}
+          }
+        },
+        "recommended_interaction": {"$ref": "#/$defs/interaction_ref"},
+        "backup_interactions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {"$ref": "#/$defs/interaction_ref"}
+        },
+        "shot_list": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": [
+              "no",
+              "priority",
+              "segment_ref",
+              "scene",
+              "shot",
+              "framing_and_audio",
+              "volunteer_behavior",
+              "duration_sec",
+              "location",
+              "props",
+              "fact_refs",
+              "fallback_shot",
+              "notes"
+            ],
+            "properties": {
+              "no": {"type": "integer", "minimum": 1},
+              "priority": {"type": "string", "enum": ["must_have", "nice_to_have", "b_roll"]},
+              "segment_ref": {"type": "string"},
+              "scene": {"type": "string"},
+              "shot": {"type": "string"},
+              "framing_and_audio": {"type": "string"},
+              "volunteer_behavior": {"type": "string"},
+              "duration_sec": {"type": "integer", "minimum": 3, "maximum": 15},
+              "location": {"type": "string"},
+              "props": {"type": "array", "items": {"type": "string"}},
+              "fact_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "fallback_shot": {"type": "string"},
+              "notes": {"type": "string"}
+            }
+          }
+        },
+        "interview_questions": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": ["id", "question", "ask_whom", "purpose", "risk_level", "avoid"],
+            "properties": {
+              "id": {"type": "string"},
+              "question": {"type": "string"},
+              "ask_whom": {"type": "string"},
+              "purpose": {"type": "string"},
+              "risk_level": {"type": "string", "enum": ["低", "中", "高"]},
+              "avoid": {"type": "boolean"},
+              "safe_alternative": {"type": "string"}
+            }
+          }
+        },
+        "structure_90s": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["segment_id", "segment", "duration_sec", "shot_nos", "content", "emotion"],
+            "properties": {
+              "segment_id": {"type": "string"},
+              "segment": {"type": "string"},
+              "duration_sec": {"type": "integer", "minimum": 3, "maximum": 40},
+              "shot_nos": {"type": "array", "minItems": 1, "items": {"type": "integer"}},
+              "content": {"type": "string"},
+              "emotion": {"type": "string"}
+            }
+          }
+        },
+        "editing_handoff": {
+          "type": "object",
+          "required": [
+            "target_duration_sec",
+            "raw_shot_total_sec",
+            "clip_naming_rule",
+            "editing_pacing_notes",
+            "subtitle_hooks"
+          ],
+          "properties": {
+            "target_duration_sec": {"type": "integer", "minimum": 30, "maximum": 120},
+            "raw_shot_total_sec": {"type": "integer", "minimum": 30, "maximum": 180},
+            "clip_naming_rule": {"type": "string"},
+            "editing_pacing_notes": {"type": "string"},
+            "subtitle_hooks": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["segment_id", "text", "fact_refs"],
+                "properties": {
+                  "segment_id": {"type": "string"},
+                  "text": {"type": "string"},
+                  "fact_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+                }
+              }
+            }
+          }
+        },
+        "compliance_notes": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "missing_info": {"type": "array", "items": {"type": "string"}},
+        "quality_checks": {
+          "type": "object",
+          "required": ["facts_traceable", "shootable_one_day", "child_safe", "differentiated", "compliance_ok"],
+          "properties": {
+            "facts_traceable": {"type": "boolean"},
+            "shootable_one_day": {"type": "boolean"},
+            "child_safe": {"type": "boolean"},
+            "differentiated": {"type": "boolean"},
+            "compliance_ok": {"type": "boolean"},
+            "notes": {"type": "string"}
+          }
+        }
+      }
+    },
+    "interaction_ref": {
+      "type": "object",
+      "required": ["interaction_id", "name", "why_this_case", "what_happens", "risk_notes", "fact_refs"],
+      "properties": {
+        "interaction_id": {"type": "string"},
+        "name": {"type": "string"},
+        "why_this_case": {"type": "string"},
+        "what_happens": {"type": "string"},
+        "fallback_if_refused": {"type": "string"},
+        "risk_notes": {"type": "string"},
+        "fact_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "pattern_ref": {
+      "type": "object",
+      "required": ["pattern_id", "name", "why", "structure_used"],
+      "properties": {
+        "pattern_id": {"type": "string"},
+        "name": {"type": "string"},
+        "why": {"type": "string"},
+        "structure_used": {"type": "array", "minItems": 2, "items": {"type": "string"}}
+      }
+    }
+  }
+}

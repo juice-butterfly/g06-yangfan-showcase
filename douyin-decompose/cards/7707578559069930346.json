@@ -1,0 +1,172 @@
+{
+  "video_id": "7707578559069930346",
+  "platform": "douyin",
+  "source_url": "https://www.douyin.com/video/7707578559069930346",
+  "author": "Harlow",
+  "title": "爱出者爱返",
+  "duration_sec": 25.93,
+  "content_type": "一线受助儿童交付现场纪实",
+  "authenticity": "真实实拍",
+  "project_type": "助学",
+  "audience": "关注受助反馈的公益支持者",
+  "hook_0_3s": "「今天活动开不开心？」「开心！」——0秒直接进现场一问一答真声，真实松弛不摆拍。",
+  "character_intro": "几乎零铺垫直接进入志愿者与受助人群吃饭/领物资后的散场互动，现场氛围轻松活泼。",
+  "interaction": "自然交流吃饭是否开心、散场挥手道别“谢谢，再见”，毫无沉重说教感。",
+  "shot_language": "手持手机第一视角近距离随拍，26秒快速完结，保留完整现场环境原声。",
+  "interview_style": "无压迫感闲聊互动（非审问式问答），受助人情绪自然放松。",
+  "pacing": "22 段对白 / 26 秒，平均 1.18 秒/段｜实测 PySceneDetect 共 7 镜，平均单镜 3.7s（最短 1.07s / 最长 7.53s）",
+  "emotional_arc": "现场问答破冰 → 一起吃饭轻松互动 → 挥手道别暖心收束。",
+  "ending": "全员自然喊“再见，走了再见”，生活化结束。",
+  "cta": "用轻松真实的笑容反馈增强资助人获得感。",
+  "tags": [
+    "现场原声",
+    "轻松无说教",
+    "P2极速证明",
+    "26s短切片"
+  ],
+  "metrics": {
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "plays": null
+  },
+  "evidence": [
+    {
+      "start": 0.0,
+      "end": 1.24,
+      "text": "我一般活动"
+    },
+    {
+      "start": 1.72,
+      "end": 2.68,
+      "text": "开不开心"
+    },
+    {
+      "start": 3.04,
+      "end": 4.24,
+      "text": "开心"
+    },
+    {
+      "start": 4.24,
+      "end": 5.56,
+      "text": "我们吃得开心"
+    },
+    {
+      "start": 5.56,
+      "end": 6.24,
+      "text": "机构长"
+    },
+    {
+      "start": 6.24,
+      "end": 7.48,
+      "text": "机构长 来 机构长"
+    },
+    {
+      "start": 7.48,
+      "end": 8.84,
+      "text": "来来来 来来"
+    },
+    {
+      "start": 10.84,
+      "end": 11.84,
+      "text": "开心 开心 开心"
+    },
+    {
+      "start": 11.84,
+      "end": 12.4,
+      "text": "过来"
+    },
+    {
+      "start": 12.4,
+      "end": 13.68,
+      "text": "放弃我"
+    },
+    {
+      "start": 13.68,
+      "end": 15.6,
+      "text": "你再抱起风"
+    },
+    {
+      "start": 15.6,
+      "end": 17.08,
+      "text": "吹一份开动"
+    },
+    {
+      "start": 17.08,
+      "end": 18.48,
+      "text": "你请你让我"
+    },
+    {
+      "start": 18.48,
+      "end": 19.6,
+      "text": "别忘在身后"
+    },
+    {
+      "start": 19.6,
+      "end": 21.0,
+      "text": "别再说"
+    },
+    {
+      "start": 21.0,
+      "end": 22.08,
+      "text": "我要吃饭"
+    },
+    {
+      "start": 22.08,
+      "end": 22.84,
+      "text": "来 谢谢"
+    },
+    {
+      "start": 22.84,
+      "end": 23.24,
+      "text": "谢谢她"
+    },
+    {
+      "start": 23.24,
+      "end": 23.84,
+      "text": "再见"
+    },
+    {
+      "start": 23.84,
+      "end": 24.52,
+      "text": "再见"
+    },
+    {
+      "start": 24.52,
+      "end": 25.12,
+      "text": "走了"
+    },
+    {
+      "start": 25.12,
+      "end": 25.84,
+      "text": "再见"
+    }
+  ],
+  "keyframes": [
+    "analysis/7707578559069930346/frames/f_001.jpg",
+    "analysis/7707578559069930346/frames/f_003.jpg",
+    "analysis/7707578559069930346/frames/f_005.jpg"
+  ],
+  "transcript_path": "analysis\\7707578559069930346\\transcript.json",
+  "confidence": 0.9,
+  "notes": "自动生成草稿。content_type、authenticity、project_type、视觉维度和 CTA 需人工复核；指标未抓取。",
+  "ocr_text": "",
+  "ocr_hook": "",
+  "ocr_ending": "",
+  "ocr_frames": [],
+  "text_source": "asr",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "orientation": "竖屏 1080×1920",
+  "shot_count": 7,
+  "avg_shot_duration_sec": 3.7,
+  "min_shot_sec": 1.07,
+  "max_shot_sec": 7.53,
+  "g06_pattern_match": "P2 极速公益现场证明",
+  "hook_type": "现场即兴对话钩子",
+  "reusable_pattern_hint": "「零说教原声互动收尾法」：用“吃得开不开心？”等轻松日常提问代替苦大仇深采访，26秒短平快展现善款带来的好心情。",
+  "yangfan_adaptation": "✅ 一线志愿者最容易拍出的真实松弛感！推荐借鉴其“不让孩子念感谢词、只聊开心日常”的现场提问尺度。",
+  "compliance_warning": "⚠️ 注意手持第一视角容易直拍孩子正脸及暴露志愿者过多入镜，进剪辑台后需对未获单独露脸授权的未成年人启用「原地柔光虚化」或改用背影/手部机位。",
+  "editing_takeaways": "26秒纯现场声（22段短碎口播）情绪感染力强，适合做探访合集里的过渡高潮片段。"
+}

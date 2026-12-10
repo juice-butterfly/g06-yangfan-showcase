@@ -1,0 +1,92 @@
+{
+  "video_id": "7607859833429749243",
+  "platform": "douyin",
+  "source_url": "https://www.douyin.com/video/7607859833429749243",
+  "author": "碧来无恙",
+  "title": "大年初一，带儿子来参加家乡助学公益活动。",
+  "duration_sec": 23.73,
+  "content_type": "亲子公益Vlog/节日记录",
+  "authenticity": "真实实拍",
+  "project_type": "助学",
+  "audience": "亲子家庭、泛公益关注者",
+  "hook_0_3s": "标题「大年初一带儿子参加家乡助学公益活动」直接切入节日陪伴画面（纯音乐配乐，原ASR文本为歌词误识别，已人工修正）。",
+  "character_intro": "普通家长携带孩子以身作则参与家乡春节助学探访，强调“陪伴传递”而非居高临下施舍。",
+  "interaction": "家长带孩子走进现场的亲子同行视角，生活气息浓厚、无摆拍感。",
+  "shot_language": "轻量竖屏跟拍与现场快剪，配纯音乐无口播说教，节奏轻快在24秒内收束。",
+  "interview_style": "无采访口播，纯靠画面与标题交代时间节点和公益行为。",
+  "pacing": "6 段对白 / 24 秒，平均 3.96 秒/段｜实测 PySceneDetect 共 6 镜，平均单镜 3.95s（最短 0.67s / 最长 14.57s）",
+  "emotional_arc": "节日喜庆反差 → 乡土善意落地 → 短平快温暖收束。",
+  "ending": "自然收尾在探访活动现场画面，无多余煽情字幕。",
+  "cta": "轻量记录带动朋友圈/同城亲子家庭留意家乡助学。",
+  "tags": [
+    "节日反差",
+    "亲子公益",
+    "P2极速证明",
+    "纯音乐Vlog"
+  ],
+  "metrics": {
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "plays": null
+  },
+  "evidence": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "你最有情感的就让我等"
+    },
+    {
+      "start": 7.0,
+      "end": 10.0,
+      "text": "我拉上一个狗"
+    },
+    {
+      "start": 10.0,
+      "end": 14.0,
+      "text": "白天无许变"
+    },
+    {
+      "start": 14.0,
+      "end": 17.0,
+      "text": "听曾经一样"
+    },
+    {
+      "start": 17.0,
+      "end": 20.0,
+      "text": "每一份美好"
+    },
+    {
+      "start": 20.0,
+      "end": 23.0,
+      "text": "要整个正常"
+    }
+  ],
+  "keyframes": [
+    "analysis/7607859833429749243/frames/f_001.jpg",
+    "analysis/7607859833429749243/frames/f_003.jpg",
+    "analysis/7607859833429749243/frames/f_005.jpg"
+  ],
+  "transcript_path": "analysis\\7607859833429749243\\transcript.json",
+  "confidence": 0.9,
+  "notes": "自动生成草稿。content_type、authenticity、project_type、视觉维度和 CTA 需人工复核；指标未抓取。",
+  "ocr_text": "",
+  "ocr_hook": "",
+  "ocr_ending": "",
+  "ocr_frames": [],
+  "text_source": "asr",
+  "width": 576,
+  "height": 1024,
+  "fps": 29.92,
+  "orientation": "竖屏 576×1024",
+  "shot_count": 6,
+  "avg_shot_duration_sec": 3.95,
+  "min_shot_sec": 0.67,
+  "max_shot_sec": 14.57,
+  "g06_pattern_match": "P2 极速公益行动证明",
+  "hook_type": "时间反差场景钩子",
+  "reusable_pattern_hint": "「节日节点+亲子同行」短纪录模板：24秒极简交代时间、关系与具体善举，适合作为P2活动花絮与志愿者招募。",
+  "yangfan_adaptation": "✅ 适合节日探访、返乡志愿者花絮复用；用“大年初一/开学日”等具体时间锚点替代空洞口号。",
+  "compliance_warning": "⚠️ 画面如拍到受助儿童与志愿者子女同框，发布前必须取得双方监护人同意，并对受助儿童正脸做侧背影避让或柔光虚化。",
+  "editing_takeaways": "24秒无口播纯配乐结构，选曲温暖、字幕精简（注：原ASR识别出的歌词并非口播台词，剪辑时禁用BGM歌词当旁白字幕）。"
+}

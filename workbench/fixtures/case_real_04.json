@@ -1,0 +1,41 @@
+{
+  "case_id": "REAL-04",
+  "project_type": "助学",
+  "display_name": "小D-实测",
+  "province": "未披露",
+  "grade": "小学四年级",
+  "age_range": "9-11",
+  "gender": "不披露",
+  "personality": ["未提及"],
+  "physical_constraints": [],
+  "family_structure": [
+    "4口之家",
+    "母亲曾患重病目前在家休养",
+    "全家收入由父亲外出务工支撑"
+  ],
+  "hardship_types": ["家庭成员大病休养", "单劳动力务工", "经济困难"],
+  "schooling_status": "在读（本地学校小学四年级）",
+  "daily_routine": ["在本地学校读小学四年级", "放学后在家陪伴休养中的母亲"],
+  "strengths": ["未提及（需现场温和观察补充）"],
+  "emotional_anchors": ["书包与课本", "家中日常陪伴场景"],
+  "support_received": ["公益助学评估中"],
+  "facts": [
+    {"id": "F1", "text": "在本地学校读小学四年级", "source": "本地脱敏原文第2、5句", "sensitive": false},
+    {"id": "F2", "text": "家庭共4口人，母亲因患重病在家休养", "source": "本地脱敏原文第3、4句", "sensitive": true},
+    {"id": "F3", "text": "全家收入全由父亲务工支撑，家庭收入微薄", "source": "本地脱敏原文第5句", "sensitive": false}
+  ],
+  "gaps": [
+    "孩子的性格特点、兴趣爱好与日常最常做的小事",
+    "具体物件锚点（画本/课本/家务场景）",
+    "所在省份与监护人书面出镜授权"
+  ],
+  "sensitive_removed": ["姓名", "家人姓名", "学校名", "精确出生日期"],
+  "risk_phrases_removed": [],
+  "fact_boundaries": [
+    "严禁拍摄母亲病情细节、病历、检查单或追问治疗过程",
+    "严禁暴露真名、昵称外号、学校全名与详细住址",
+    "档案未提及孩子爱好，切勿脑补梦想"
+  ],
+  "consent": {"guardian_consent": false, "media_use": "pending_confirmation"},
+  "data_note": "基于双组群资料第 1 份新增文档离线脱敏精修（2026-12-03），严格对齐官方《素材脱敏规则》，原文对照表隔离存放在 .local_private/"
+}

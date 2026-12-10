@@ -1,0 +1,30 @@
+{
+  "case_id": "A",
+  "project_type": "助学",
+  "display_name": "小A",
+  "province": "湖南",
+  "grade": "小学四年级",
+  "age_range": "9-10",
+  "gender": "不披露",
+  "personality": ["内向", "独立"],
+  "physical_constraints": [],
+  "family_structure": ["父母外出务工", "与奶奶同住", "需要帮忙照顾家人"],
+  "hardship_types": ["留守", "家庭照护负担", "经济困难"],
+  "schooling_status": "在读",
+  "daily_routine": ["独自坐乡村大巴上学", "放学后帮忙做家务"],
+  "strengths": ["独立", "成绩靠前", "喜欢画画"],
+  "emotional_anchors": ["书包", "车票", "灶台", "作业本"],
+  "support_received": ["助学金"],
+  "facts": [
+    {"id": "F1", "text": "每天独自坐乡村大巴上学", "source": "资料原文", "sensitive": false},
+    {"id": "F2", "text": "放学后帮忙做家务", "source": "资料原文", "sensitive": false},
+    {"id": "F3", "text": "成绩在班里靠前", "source": "资料原文", "sensitive": false},
+    {"id": "F4", "text": "喜欢画画", "source": "资料原文", "sensitive": false}
+  ],
+  "gaps": ["上学单程时间", "父母务工城市", "奶奶身体状况"],
+  "sensitive_removed": ["姓名", "村名", "学校", "出生日期", "父母姓名", "残疾等级", "医疗费用"],
+  "risk_phrases_removed": [],
+  "fact_boundaries": ["不推测父母务工细节与家庭矛盾", "不拍车牌、站牌、校名与奶奶病痛细节"],
+  "consent": {"guardian_consent": true, "media_use": "internal_only"},
+  "data_note": "基于脱敏样本构造的 v0.2 测试样例，不对应真实个人"
+}
